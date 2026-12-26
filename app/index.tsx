@@ -80,23 +80,26 @@ export default function HomeScreen() {
     try {
       const todayKey = formatDateKey(new Date());
       const next = advanceRuku(arabicProgress);
+      if (next === arabicProgress) {
+        return;
+      }
       await persistArabicProgress(next);
       const nextDays = recordReadingDay(readingDays, 'arabic', todayKey);
       await persistReadingDays(nextDays);
       setArabicProgress(next);
       setReadingDays(nextDays);
-      if (next !== arabicProgress) {
-        await appendHistoryEntry(
-          createHistoryEntry(
-            'arabic',
-            arabicProgress.surah,
-            arabicProgress.ruku,
-            next.surah,
-            next.ruku,
-            todayKey,
-          ),
-        ).catch(() => undefined);
-      }
+      await appendHistoryEntry(
+        createHistoryEntry(
+          'arabic',
+          arabicProgress.surah,
+          arabicProgress.ruku,
+          next.surah,
+          next.ruku,
+          todayKey,
+          new Date().toISOString(),
+          { fromCompleted: arabicProgress.completed, toCompleted: next.completed },
+        ),
+      ).catch(() => undefined);
     } catch {
       Alert.alert('Update failed', 'Your progress could not be saved. Please try again.');
     } finally {
@@ -113,23 +116,26 @@ export default function HomeScreen() {
       try {
         const todayKey = formatDateKey(new Date());
         const next = advanceAyats(banglaProgress, count);
+        if (next === banglaProgress) {
+          return;
+        }
         await persistBanglaProgress(next);
         const nextDays = recordReadingDay(readingDays, 'bangla', todayKey);
         await persistReadingDays(nextDays);
         setBanglaProgress(next);
         setReadingDays(nextDays);
-        if (next !== banglaProgress) {
-          await appendHistoryEntry(
-            createHistoryEntry(
-              'bangla',
-              banglaProgress.surah,
-              banglaProgress.ayat,
-              next.surah,
-              next.ayat,
-              todayKey,
-            ),
-          ).catch(() => undefined);
-        }
+        await appendHistoryEntry(
+          createHistoryEntry(
+            'bangla',
+            banglaProgress.surah,
+            banglaProgress.ayat,
+            next.surah,
+            next.ayat,
+            todayKey,
+            new Date().toISOString(),
+            { fromCompleted: banglaProgress.completed, toCompleted: next.completed },
+          ),
+        ).catch(() => undefined);
       } catch {
         Alert.alert('Update failed', 'Your progress could not be saved. Please try again.');
       } finally {
@@ -142,6 +148,7 @@ export default function HomeScreen() {
   const performReset = useCallback(
     async (track: 'arabic' | 'bangla') => {
       try {
+        const todayKey = formatDateKey(new Date());
         if (track === 'arabic') {
           if (arabicProgress === null) {
             return;
@@ -149,6 +156,20 @@ export default function HomeScreen() {
           const next = resetArabicProgress(arabicProgress);
           await persistArabicProgress(next);
           setArabicProgress(next);
+          if (arabicProgress.surah !== 1 || arabicProgress.ruku !== 1 || arabicProgress.completed) {
+            await appendHistoryEntry(
+              createHistoryEntry(
+                'arabic',
+                arabicProgress.surah,
+                arabicProgress.ruku,
+                next.surah,
+                next.ruku,
+                todayKey,
+                new Date().toISOString(),
+                { fromCompleted: arabicProgress.completed, toCompleted: false },
+              ),
+            ).catch(() => undefined);
+          }
         } else {
           if (banglaProgress === null) {
             return;
@@ -156,6 +177,20 @@ export default function HomeScreen() {
           const next = resetBanglaProgress(banglaProgress);
           await persistBanglaProgress(next);
           setBanglaProgress(next);
+          if (banglaProgress.surah !== 1 || banglaProgress.ayat !== 1 || banglaProgress.completed) {
+            await appendHistoryEntry(
+              createHistoryEntry(
+                'bangla',
+                banglaProgress.surah,
+                banglaProgress.ayat,
+                next.surah,
+                next.ayat,
+                todayKey,
+                new Date().toISOString(),
+                { fromCompleted: banglaProgress.completed, toCompleted: false },
+              ),
+            ).catch(() => undefined);
+          }
         }
       } catch {
         Alert.alert('Reset failed', 'Your progress could not be reset. Please try again.');

@@ -213,10 +213,13 @@ export function calculateStreak(readingDays: ReadingDay[]): number {
 }
 
 export function calculateLongestStreak(readingDays: ReadingDay[]): number {
-  const bothUpdatedDates = readingDays
-    .filter((day) => day.arabicUpdated && day.banglaUpdated)
-    .map((day) => day.date)
-    .sort();
+  const bothUpdatedDates = Array.from(
+    new Set(
+      readingDays
+        .filter((day) => day.arabicUpdated && day.banglaUpdated)
+        .map((day) => day.date),
+    ),
+  ).sort();
   if (bothUpdatedDates.length === 0) {
     return 0;
   }
@@ -281,48 +284,85 @@ export function calculateTrackProgress(
   }
 }
 
+export function isPositionAdvance(
+  fromSurah: number,
+  fromPosition: number,
+  toSurah: number,
+  toPosition: number,
+): boolean {
+  return toSurah > fromSurah || (toSurah === fromSurah && toPosition > fromPosition);
+}
+
+export function canRevertHistoryEntry(
+  entry: HistoryEntry,
+  currentArabic: ArabicProgress,
+  currentBangla: BanglaProgress,
+): boolean {
+  if (entry.track === 'arabic') {
+    return (
+      currentArabic.surah === entry.toSurah &&
+      currentArabic.ruku === entry.toPosition &&
+      (entry.toCompleted === undefined || currentArabic.completed === entry.toCompleted)
+    );
+  }
+  return (
+    currentBangla.surah === entry.toSurah &&
+    currentBangla.ayat === entry.toPosition &&
+    (entry.toCompleted === undefined || currentBangla.completed === entry.toCompleted)
+  );
+}
+
 export function revertLastHistoryEntry(
   entry: HistoryEntry,
   currentArabic: ArabicProgress,
   currentBangla: BanglaProgress,
 ): { arabic: ArabicProgress; bangla: BanglaProgress } {
   if (entry.track === 'arabic') {
-    const wasCompleted = currentArabic.completed && entry.toSurah === 114;
-    const nextCompletedCount = wasCompleted
-      ? Math.max(0, currentArabic.completedCount - 1)
-      : currentArabic.completedCount;
+    const causedCompletion =
+      entry.toCompleted === true && entry.fromCompleted !== true;
+    const legacyCompletion =
+      entry.toCompleted === undefined &&
+      currentArabic.completed &&
+      entry.toSurah === 114;
     return {
       arabic: {
         ...currentArabic,
         surah: entry.fromSurah,
         ruku: entry.fromPosition,
-        completed: false,
-        completedCount: nextCompletedCount,
+        completed: entry.fromCompleted ?? false,
+        completedCount:
+          causedCompletion || legacyCompletion
+            ? Math.max(0, currentArabic.completedCount - 1)
+            : currentArabic.completedCount,
         lastUpdatedAt: nowIso(),
       },
       bangla: currentBangla,
     };
-  } else {
-    const wasCompleted = currentBangla.completed && entry.toSurah === 114;
-    const nextCompletedCount = wasCompleted
-      ? Math.max(0, currentBangla.completedCount - 1)
-      : currentBangla.completedCount;
-    return {
-      arabic: currentArabic,
-      bangla: {
-        ...currentBangla,
-        surah: entry.fromSurah,
-        ayat: entry.fromPosition,
-        completed: false,
-        completedCount: nextCompletedCount,
-        lastUpdatedAt: nowIso(),
-      },
-    };
   }
+  const causedCompletion = entry.toCompleted === true && entry.fromCompleted !== true;
+  const legacyCompletion =
+    entry.toCompleted === undefined && currentBangla.completed && entry.toSurah === 114;
+  return {
+    arabic: currentArabic,
+    bangla: {
+      ...currentBangla,
+      surah: entry.fromSurah,
+      ayat: entry.fromPosition,
+      completed: entry.fromCompleted ?? false,
+      completedCount:
+        causedCompletion || legacyCompletion
+          ? Math.max(0, currentBangla.completedCount - 1)
+          : currentBangla.completedCount,
+      lastUpdatedAt: nowIso(),
+    },
+  };
 }
 
 export function formatBangladeshiTime(isoString: string): string {
   const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) {
+    return '--:--';
+  }
   let hours = date.getHours();
   const minutes = date.getMinutes();
   const period = hours >= 12 ? 'PM' : 'AM';

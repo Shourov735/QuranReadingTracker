@@ -13,7 +13,11 @@ import {
   Text,
   View,
 } from 'react-native';
-import { resetArabicProgress, resetBanglaProgress } from '../domain/progress-logic';
+import {
+  formatDateKey,
+  resetArabicProgress,
+  resetBanglaProgress,
+} from '../domain/progress-logic';
 import {
   getArabicProgress,
   getBanglaProgress,
@@ -31,10 +35,13 @@ import {
 import {
   copyBackupToClipboard,
   exportBackupToFile,
-  importBackupFromFile,
-  restoreFromClipboard,
+  parseBackupJson,
+  pickBackupFile,
+  readBackupFromClipboard,
+  restoreFromJson,
 } from '../services/backup-service';
-import { clearAllHistory } from '../services/history-storage';
+import { appendHistoryEntry, clearAllHistory } from '../services/history-storage';
+import { createHistoryEntry } from '../types/history';
 import type { ThemeColors, ThemePreference } from '../theme/colors';
 import { useTheme } from '../theme/theme-context';
 import type { ArabicProgress, BanglaProgress } from '../types/progress';
@@ -200,6 +207,7 @@ export default function SettingsScreen() {
   const performReset = useCallback(
     async (track: 'arabic' | 'bangla') => {
       try {
+        const todayKey = formatDateKey(new Date());
         if (track === 'arabic') {
           if (arabicProgress === null) {
             return;
@@ -207,6 +215,20 @@ export default function SettingsScreen() {
           const next = resetArabicProgress(arabicProgress);
           await persistArabicProgress(next);
           setArabicProgress(next);
+          if (arabicProgress.surah !== 1 || arabicProgress.ruku !== 1 || arabicProgress.completed) {
+            await appendHistoryEntry(
+              createHistoryEntry(
+                'arabic',
+                arabicProgress.surah,
+                arabicProgress.ruku,
+                next.surah,
+                next.ruku,
+                todayKey,
+                new Date().toISOString(),
+                { fromCompleted: arabicProgress.completed, toCompleted: false },
+              ),
+            ).catch(() => undefined);
+          }
         } else {
           if (banglaProgress === null) {
             return;
@@ -214,6 +236,20 @@ export default function SettingsScreen() {
           const next = resetBanglaProgress(banglaProgress);
           await persistBanglaProgress(next);
           setBanglaProgress(next);
+          if (banglaProgress.surah !== 1 || banglaProgress.ayat !== 1 || banglaProgress.completed) {
+            await appendHistoryEntry(
+              createHistoryEntry(
+                'bangla',
+                banglaProgress.surah,
+                banglaProgress.ayat,
+                next.surah,
+                next.ayat,
+                todayKey,
+                new Date().toISOString(),
+                { fromCompleted: banglaProgress.completed, toCompleted: false },
+              ),
+            ).catch(() => undefined);
+          }
         }
       } catch {
         Alert.alert('Reset failed', 'Your progress could not be reset. Please try again.');
@@ -259,29 +295,73 @@ export default function SettingsScreen() {
     }
   }, []);
 
+  const confirmRestore = useCallback(
+    (json: string, sourceLabel: string) => {
+      const parsed = parseBackupJson(json);
+      if (!parsed.success || !parsed.summary) {
+        Alert.alert('Invalid backup', parsed.error || 'This backup could not be read.');
+        return;
+      }
+      const summary = parsed.summary;
+      const exportedDate = new Date(summary.exportedAt).toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      });
+      Alert.alert(
+        'Replace current data with this backup?',
+        `Exported ${exportedDate} from ${sourceLabel}.\n` +
+          `Arabic: Surah ${summary.arabicSurah}, Ruku ${summary.arabicRuku}\n` +
+          `Bangla: Surah ${summary.banglaSurah}, Ayat ${summary.banglaAyat}\n` +
+          `History entries: ${summary.historyCount}\n` +
+          `Reading days: ${summary.readingDaysCount}\n\n` +
+          'Your current progress, history, streaks and settings will be replaced. ' +
+          'A snapshot of your current data is kept on this device before restoring.',
+        [
+          { text: 'Cancel', style: 'cancel' },
+          {
+            text: 'Restore',
+            style: 'destructive',
+            onPress: async () => {
+              setBackupBusy(true);
+              const result = await restoreFromJson(json);
+              setBackupBusy(false);
+              if (result.success && result.data) {
+                await loadData();
+                await setPreference(result.data.themePreference);
+                Alert.alert('Restored', 'Backup restored successfully.');
+              } else {
+                Alert.alert('Restore failed', result.error || 'Failed to restore backup.');
+              }
+            },
+          },
+        ],
+      );
+    },
+    [loadData, setPreference],
+  );
+
   const handleImportFile = useCallback(async () => {
     setBackupBusy(true);
-    const result = await importBackupFromFile();
+    const result = await pickBackupFile();
     setBackupBusy(false);
-    if (result.success) {
-      await loadData();
-      Alert.alert('Restored', 'Backup restored successfully from file.');
+    if (result.success && result.json) {
+      confirmRestore(result.json, 'file');
     } else if (result.error !== 'File selection was canceled.') {
-      Alert.alert('Import failed', result.error || 'Failed to restore backup.');
+      Alert.alert('Import failed', result.error || 'Failed to read backup file.');
     }
-  }, [loadData]);
+  }, [confirmRestore]);
 
   const handleImportClipboard = useCallback(async () => {
     setBackupBusy(true);
-    const result = await restoreFromClipboard();
+    const result = await readBackupFromClipboard();
     setBackupBusy(false);
-    if (result.success) {
-      await loadData();
-      Alert.alert('Restored', 'Backup restored successfully from clipboard.');
+    if (result.success && result.json) {
+      confirmRestore(result.json, 'clipboard');
     } else {
-      Alert.alert('Restore failed', result.error || 'Failed to restore from clipboard.');
+      Alert.alert('Restore failed', result.error || 'Failed to read backup from clipboard.');
     }
-  }, [loadData]);
+  }, [confirmRestore]);
 
   const handleClearHistory = useCallback(() => {
     Alert.alert(

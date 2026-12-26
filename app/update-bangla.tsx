@@ -16,6 +16,7 @@ import type { ThemeColors } from '../theme/colors';
 import { useTheme } from '../theme/theme-context';
 import {
   formatDateKey,
+  isPositionAdvance,
   recordReadingDay,
   setBanglaProgress,
 } from '../domain/progress-logic';
@@ -86,12 +87,23 @@ export default function UpdateBanglaScreen() {
     try {
       const next = setBanglaProgress(progress, surahNumber, ayat);
       await persistBanglaProgress(next);
-      const days = await getReadingDays();
       const todayKey = formatDateKey(new Date());
-      await persistReadingDays(recordReadingDay(days, 'bangla', todayKey));
-      if (next.surah !== progress.surah || next.ayat !== progress.ayat) {
+      if (isPositionAdvance(progress.surah, progress.ayat, next.surah, next.ayat)) {
+        const days = await getReadingDays();
+        await persistReadingDays(recordReadingDay(days, 'bangla', todayKey));
+      }
+      if (next.surah !== progress.surah || next.ayat !== progress.ayat || progress.completed) {
         await appendHistoryEntry(
-          createHistoryEntry('bangla', progress.surah, progress.ayat, next.surah, next.ayat, todayKey),
+          createHistoryEntry(
+            'bangla',
+            progress.surah,
+            progress.ayat,
+            next.surah,
+            next.ayat,
+            todayKey,
+            new Date().toISOString(),
+            { fromCompleted: progress.completed, toCompleted: false },
+          ),
         ).catch(() => undefined);
       }
       router.back();

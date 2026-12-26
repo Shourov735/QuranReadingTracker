@@ -16,6 +16,7 @@ import type { ThemeColors } from '../theme/colors';
 import { useTheme } from '../theme/theme-context';
 import {
   formatDateKey,
+  isPositionAdvance,
   recordReadingDay,
   setArabicProgress,
 } from '../domain/progress-logic';
@@ -86,12 +87,23 @@ export default function UpdateArabicScreen() {
     try {
       const next = setArabicProgress(progress, surahNumber, ruku);
       await persistArabicProgress(next);
-      const days = await getReadingDays();
       const todayKey = formatDateKey(new Date());
-      await persistReadingDays(recordReadingDay(days, 'arabic', todayKey));
-      if (next.surah !== progress.surah || next.ruku !== progress.ruku) {
+      if (isPositionAdvance(progress.surah, progress.ruku, next.surah, next.ruku)) {
+        const days = await getReadingDays();
+        await persistReadingDays(recordReadingDay(days, 'arabic', todayKey));
+      }
+      if (next.surah !== progress.surah || next.ruku !== progress.ruku || progress.completed) {
         await appendHistoryEntry(
-          createHistoryEntry('arabic', progress.surah, progress.ruku, next.surah, next.ruku, todayKey),
+          createHistoryEntry(
+            'arabic',
+            progress.surah,
+            progress.ruku,
+            next.surah,
+            next.ruku,
+            todayKey,
+            new Date().toISOString(),
+            { fromCompleted: progress.completed, toCompleted: false },
+          ),
         ).catch(() => undefined);
       }
       router.back();

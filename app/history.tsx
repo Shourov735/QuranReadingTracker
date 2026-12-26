@@ -13,6 +13,7 @@ import { getSurahByNumber } from '../data/quran-metadata';
 import {
   calculateLongestStreak,
   calculateStreak,
+  canRevertHistoryEntry,
   formatBangladeshiTime,
   revertLastHistoryEntry,
 } from '../domain/progress-logic';
@@ -138,7 +139,9 @@ export default function HistoryScreen() {
   const latestArabicId = entries.find((e) => e.track === 'arabic')?.id;
   const latestBanglaId = entries.find((e) => e.track === 'bangla')?.id;
   const sections = buildSections(entries);
-  const readingDaysCount = Object.keys(readingDays).length;
+  const bothTracksDaysCount = Object.values(readingDays).filter(
+    (day) => day.arabicUpdated && day.banglaUpdated,
+  ).length;
 
   return (
     <SectionList
@@ -148,10 +151,12 @@ export default function HistoryScreen() {
       keyExtractor={(entry) => entry.id}
       renderItem={({ item }) => {
         const isLatest = item.id === latestArabicId || item.id === latestBanglaId;
+        const canRevert =
+          isLatest && canRevertHistoryEntry(item, arabicProgress, banglaProgress);
         return (
           <HistoryRow
             entry={item}
-            isLatest={isLatest}
+            isLatest={canRevert}
             onRevert={() => handleRevert(item)}
             onDelete={() => handleDelete(item)}
           />
@@ -166,7 +171,7 @@ export default function HistoryScreen() {
           <Text style={styles.statsTitle}>Statistics</Text>
           <StatRow label="Current streak" value={calculateStreak(Object.values(readingDays))} />
           <StatRow label="Longest streak" value={calculateLongestStreak(Object.values(readingDays))} />
-          <StatRow label="Total reading days" value={readingDaysCount} />
+          <StatRow label="Days both tracks read" value={bothTracksDaysCount} />
           <StatRow label="Arabic completions" value={arabicProgress.completedCount} />
           <StatRow label="Bangla completions" value={banglaProgress.completedCount} />
         </View>
@@ -184,13 +189,15 @@ export default function HistoryScreen() {
 
 function buildSections(entries: HistoryEntry[]): HistorySection[] {
   const sections: HistorySection[] = [];
+  const sectionByDate = new Map<string, HistorySection>();
   for (const entry of entries) {
-    const last = sections[sections.length - 1];
-    if (last !== undefined && last.title === entry.date) {
-      last.data.push(entry);
-    } else {
-      sections.push({ title: entry.date, data: [entry] });
+    let section = sectionByDate.get(entry.date);
+    if (section === undefined) {
+      section = { title: entry.date, data: [] };
+      sectionByDate.set(entry.date, section);
+      sections.push(section);
     }
+    section.data.push(entry);
   }
   return sections;
 }
