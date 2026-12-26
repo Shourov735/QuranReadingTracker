@@ -143,10 +143,11 @@ __tests__/    Automated Vitest unit test suites
 
 ## How This Project Was Built
 
-The app was built in explicit phases (0–13), one feature at a time: metadata
+The app was built in explicit phases (0–15), one feature at a time: metadata
 layer → storage → progress logic → Home → update screens → reminder →
 settings → history/stats → dark mode → polish → EAS build setup → README →
-productivity improvements & testing. Each phase added a dated entry to
+productivity improvements & testing → GitHub/EAS CI-CD automation → Android
+notification permission & scheduling reliability. Each phase added a dated entry to
 `PROGRESS_LOG.md` describing what was built, decisions made, and key notes.
 
 - `AGENTS.md` — the full project spec and architecture rules
