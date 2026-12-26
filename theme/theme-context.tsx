@@ -41,7 +41,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     try {
       await persistThemePreference(next);
     } catch {
-      // applied for this session even if persisting fails
     }
   }, []);
 

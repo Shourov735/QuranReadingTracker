@@ -8,6 +8,7 @@ import { scheduleNotificationAsync } from 'expo-notifications/build/scheduleNoti
 import { getAllScheduledNotificationsAsync } from 'expo-notifications/build/getAllScheduledNotificationsAsync';
 import { cancelScheduledNotificationAsync } from 'expo-notifications/build/cancelScheduledNotificationAsync';
 import { setNotificationChannelAsync } from 'expo-notifications/build/setNotificationChannelAsync';
+import { isReminderSettings } from '../domain/data-validation';
 import type { ReminderSettings } from '../types/settings';
 import { createDefaultReminderSettings } from '../types/settings';
 
@@ -18,7 +19,6 @@ const TOMORROW_REMINDER_ID = 'quran-tomorrow-reminder';
 const REMINDER_TITLE = 'Quran Reading Tracker';
 const REMINDER_BODY = "Don't forget to read the Qur'an today.";
 
-// Deep-import expo-notifications internals: its main entry eagerly registers a push-token listener, which throws in Expo Go on Android (SDK 53+).
 setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -99,17 +99,8 @@ export async function getReminderSettings(): Promise<ReminderSettings> {
     if (raw === null) {
       return createDefaultReminderSettings();
     }
-    const parsed = JSON.parse(raw);
-    if (
-      typeof parsed === 'object' &&
-      parsed !== null &&
-      typeof parsed.enabled === 'boolean' &&
-      typeof parsed.hour === 'number' &&
-      typeof parsed.minute === 'number'
-    ) {
-      return parsed as ReminderSettings;
-    }
-    return createDefaultReminderSettings();
+    const parsed: unknown = JSON.parse(raw);
+    return isReminderSettings(parsed) ? parsed : createDefaultReminderSettings();
   } catch {
     return createDefaultReminderSettings();
   }
@@ -152,13 +143,25 @@ async function reconcileReminderSchedule(): Promise<void> {
       return;
     }
 
-    const hasPermission = await requestNotificationPermissions();
+    const hasPermission = await checkNotificationPermissions();
     if (!hasPermission) {
+      if (hasDaily) {
+        await cancelScheduledNotificationAsync(DAILY_REMINDER_ID);
+      }
+      if (hasTomorrow) {
+        await cancelScheduledNotificationAsync(TOMORROW_REMINDER_ID);
+      }
       return;
     }
 
     if (hasTomorrow) {
       await cancelScheduledNotificationAsync(TOMORROW_REMINDER_ID);
+    }
+    const dailyRequest = scheduled.find(
+      (request) => request.identifier === DAILY_REMINDER_ID,
+    );
+    if (dailyRequest && isDailyTriggerAt(dailyRequest.trigger, settings.hour, settings.minute)) {
+      return;
     }
     if (hasDaily) {
       await cancelScheduledNotificationAsync(DAILY_REMINDER_ID);
@@ -184,4 +187,12 @@ async function scheduleDailyReminder(hour: number, minute: number): Promise<void
       channelId: REMINDER_CHANNEL_ID,
     },
   });
+}
+
+function isDailyTriggerAt(trigger: unknown, hour: number, minute: number): boolean {
+  if (typeof trigger !== 'object' || trigger === null) {
+    return false;
+  }
+  const candidate = trigger as Record<string, unknown>;
+  return candidate.type === 'daily' && candidate.hour === hour && candidate.minute === minute;
 }

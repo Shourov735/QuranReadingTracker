@@ -6,8 +6,10 @@ import {
   calculateLongestStreak,
   calculateStreak,
   calculateTrackProgress,
+  canRevertHistoryEntry,
   formatBangladeshiTime,
   formatDateKey,
+  isPositionAdvance,
   recordReadingDay,
   resetArabicProgress,
   resetBanglaProgress,
@@ -245,5 +247,135 @@ describe('formatBangladeshiTime', () => {
 
     const noon = new Date(2026, 8, 24, 12, 15, 0).toISOString();
     expect(formatBangladeshiTime(noon)).toBe('12:15 PM');
+  });
+});
+
+describe('isPositionAdvance', () => {
+  it('counts only forward movement as reading progress', () => {
+    expect(isPositionAdvance(2, 5, 2, 6)).toBe(true);
+    expect(isPositionAdvance(2, 5, 3, 1)).toBe(true);
+    expect(isPositionAdvance(2, 5, 2, 5)).toBe(false);
+    expect(isPositionAdvance(2, 5, 2, 4)).toBe(false);
+    expect(isPositionAdvance(2, 5, 1, 7)).toBe(false);
+  });
+});
+
+describe('canRevertHistoryEntry', () => {
+  it('blocks revert after a reset moved the position', () => {
+    const entry: HistoryEntry = {
+      id: 'advance-1',
+      date: '2026-09-24',
+      createdAt: '2026-09-24T12:00:00.000Z',
+      track: 'arabic',
+      fromSurah: 2,
+      fromPosition: 4,
+      toSurah: 2,
+      toPosition: 5,
+      fromCompleted: false,
+      toCompleted: false,
+    };
+    const afterReset: ArabicProgress = {
+      surah: 1,
+      ruku: 1,
+      completed: false,
+      completedCount: 0,
+      lastUpdatedAt: null,
+    };
+    const bangla: BanglaProgress = {
+      surah: 1,
+      ayat: 1,
+      completed: false,
+      completedCount: 0,
+      lastUpdatedAt: null,
+    };
+    expect(canRevertHistoryEntry(entry, afterReset, bangla)).toBe(false);
+    expect(
+      canRevertHistoryEntry(entry, { ...afterReset, surah: 2, ruku: 5 }, bangla),
+    ).toBe(true);
+  });
+
+  it('reverting a reset restores the previous position and completion', () => {
+    const resetEntry: HistoryEntry = {
+      id: 'reset-1',
+      date: '2026-09-24',
+      createdAt: '2026-09-24T12:00:00.000Z',
+      track: 'bangla',
+      fromSurah: 114,
+      fromPosition: 6,
+      toSurah: 1,
+      toPosition: 1,
+      fromCompleted: true,
+      toCompleted: false,
+    };
+    const arabic: ArabicProgress = {
+      surah: 1,
+      ruku: 1,
+      completed: false,
+      completedCount: 0,
+      lastUpdatedAt: null,
+    };
+    const afterReset: BanglaProgress = {
+      surah: 1,
+      ayat: 1,
+      completed: false,
+      completedCount: 1,
+      lastUpdatedAt: null,
+    };
+    expect(canRevertHistoryEntry(resetEntry, arabic, afterReset)).toBe(true);
+    const reverted = revertLastHistoryEntry(resetEntry, arabic, afterReset);
+    expect(reverted.bangla.surah).toBe(114);
+    expect(reverted.bangla.ayat).toBe(6);
+    expect(reverted.bangla.completed).toBe(true);
+    expect(reverted.bangla.completedCount).toBe(1);
+  });
+});
+
+describe('streak gaps and manual set validation', () => {
+  it('returns 0 current streak when yesterday and today are missing', () => {
+    const days = [
+      { date: '2020-01-01', arabicUpdated: true, banglaUpdated: true },
+      { date: '2020-01-02', arabicUpdated: true, banglaUpdated: true },
+      { date: '2020-01-04', arabicUpdated: true, banglaUpdated: true },
+    ];
+    expect(calculateStreak(days)).toBe(0);
+    expect(calculateLongestStreak(days)).toBe(2);
+    expect(calculateLongestStreak([...days, days[0]])).toBe(2);
+  });
+
+  it('rejects out-of-range manual positions', () => {
+    const arabic: ArabicProgress = {
+      surah: 1,
+      ruku: 1,
+      completed: false,
+      completedCount: 0,
+      lastUpdatedAt: null,
+    };
+    const bangla: BanglaProgress = {
+      surah: 1,
+      ayat: 1,
+      completed: false,
+      completedCount: 0,
+      lastUpdatedAt: null,
+    };
+    expect(() => setArabicProgress(arabic, 1, 2)).toThrow();
+    expect(() => setBanglaProgress(bangla, 1, 8)).toThrow();
+    expect(resetArabicProgress({ ...arabic, completedCount: 3 }).completedCount).toBe(3);
+    expect(resetBanglaProgress({ ...bangla, completedCount: 2 }).completedCount).toBe(2);
+  });
+
+  it('lands exactly on a surah boundary without completing early', () => {
+    const bangla: BanglaProgress = {
+      surah: 114,
+      ayat: 1,
+      completed: false,
+      completedCount: 0,
+      lastUpdatedAt: null,
+    };
+    const atEnd = advanceAyats(bangla, 5);
+    expect(atEnd.ayat).toBe(6);
+    expect(atEnd.completed).toBe(false);
+    const completed = advanceAyats(atEnd, 1);
+    expect(completed.completed).toBe(true);
+    expect(completed.completedCount).toBe(1);
   });
 });

@@ -856,3 +856,65 @@ of the session, in this format:
 - Suggested commit message: `phase-15: fix android notification permissions and scheduling`
 
 
+
+## Phase 16 — Data Safety & Streak Integrity (2026-12-26)
+- Built: Hardening pass from a full code audit, protecting irreplaceable
+  personal progress data before any new feature work:
+  1. Strict backup validation: new pure `domain/data-validation.ts` validates
+     every backup field (version must be 1, surah/position ranges checked
+     against Quran metadata, completed only at the end of Surah 114, reading
+     days/history/reminder/theme fully checked, duplicate history ids
+     rejected) with specific error messages. Storage type guards moved there
+     and now range-check ruku/ayat, so corrupt persisted data can no longer
+     crash Home on launch.
+  2. Safer restore: importing a file or clipboard backup now shows a preview
+     (export date, both positions, history/reading-day counts) and requires
+     explicit confirmation before replacing data. Restore snapshots current
+     data to a pre-restore key first, writes sequentially, and rolls back
+     from the snapshot on failure. Restored theme applies immediately.
+  3. Streak integrity: a reading day is recorded only when a track actually
+     advances. Saving a manual edit with no change, or moving backwards,
+     no longer extends the streak.
+  4. Revert safety: history entries now record from/to completed state;
+     Reset writes a history entry (so it can be undone); Revert is only
+     offered when the current position still matches the entry's target,
+     so reverting after a reset or restore can no longer jump positions.
+     History is sorted by timestamp, grouped by date regardless of storage
+     order, and the stats card counts days both tracks were read.
+  5. Notification permission hygiene: the launch/foreground reconcile now
+     checks permission instead of requesting it (requests happen only from
+     explicit Settings actions), cancels schedules when permission is gone,
+     and skips cancel/reschedule when the existing daily trigger already
+     matches the settings.
+  6. CI/cost tidy: EAS APK workflow ignores markdown-only changes
+     (`paths: ['**', '!**/*.md']`); removed the CI `eas workflow:validate`
+     step, which requires an Expo account/token and cannot pass in GitHub
+     Actions as configured; removed unused `@react-native-picker/picker`
+     and `expo-device` dependencies and the non-functional `lint` script
+     (no ESLint config existed).
+- Files: `domain/data-validation.ts` (new), `types/backup.ts` (new),
+  `types/history.ts`, `domain/progress-logic.ts`,
+  `services/backup-service.ts`, `services/progress-storage.ts`,
+  `services/history-storage.ts`, `services/notification-service.ts`,
+  `app/index.tsx`, `app/update-arabic.tsx`, `app/update-bangla.tsx`,
+  `app/history.tsx`, `app/settings.tsx`, `theme/theme-context.tsx`,
+  `__tests__/storage-backup.test.ts`, `__tests__/progress-logic.test.ts`,
+  `.eas/workflows/build-apk.yaml`, `.github/workflows/ci.yml`,
+  `package.json`, `package-lock.json`, `PROGRESS_LOG.md`.
+- Decisions/deviations: Manual backward correction does not count toward
+  the streak (owner-approved recommendation). Backup content validation
+  lives in `domain/` so it is unit-testable without native modules; the
+  old `importBackupFromFile`/`restoreFromClipboard` service functions were
+  removed so no code path can restore without the confirmation preview.
+  The two pre-existing code comments were removed to restore the
+  zero-comment rule. `react-native-reanimated`/`worklets` pins untouched.
+- Next phase should know: 33/33 Vitest tests pass (`npm test`) and
+  TypeScript compiles clean (`npx tsc --noEmit`), verified locally
+  2026-12-26; owner device verification in Expo Go/preview APK still
+  required before merging to master, especially: restore preview flow,
+  streak behaviour on manual save, revert after reset, and that the daily
+  reminder still fires after the reconcile change. EAS workflow path
+  filters follow the official Expo workflows syntax but could not be
+  validated locally because `eas workflow:validate` requires an Expo
+  account; confirm on the next docs-only push that no APK build triggers.
+- Suggested commit message: `phase-16: data safety and streak integrity`

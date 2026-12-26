@@ -7,6 +7,13 @@ export interface HistoryEntry {
   fromPosition: number;
   toSurah: number;
   toPosition: number;
+  fromCompleted?: boolean;
+  toCompleted?: boolean;
+}
+
+export interface HistoryCompletedState {
+  fromCompleted: boolean;
+  toCompleted: boolean;
 }
 
 export function createHistoryEntry(
@@ -17,6 +24,7 @@ export function createHistoryEntry(
   toPosition: number,
   date: string,
   createdAt: string = new Date().toISOString(),
+  completedState?: HistoryCompletedState,
 ): HistoryEntry {
   return {
     id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`,
@@ -27,5 +35,11 @@ export function createHistoryEntry(
     fromPosition,
     toSurah,
     toPosition,
+    ...(completedState
+      ? {
+          fromCompleted: completedState.fromCompleted,
+          toCompleted: completedState.toCompleted,
+        }
+      : {}),
   };
 }

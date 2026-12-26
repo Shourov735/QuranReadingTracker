@@ -1,15 +1,18 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  isArabicProgress,
+  isBanglaProgress,
+  isReadingDays,
+} from '../domain/data-validation';
 import type {
   ArabicProgress,
   BanglaProgress,
-  ReadingDay,
   ReadingDays,
 } from '../types/progress';
 import {
   createDefaultArabicProgress,
   createDefaultBanglaProgress,
 } from '../types/progress';
-import { getAllSurahs } from '../data/quran-metadata';
 
 const ARABIC_PROGRESS_KEY = 'quran-reading-tracker:arabic-progress';
 const BANGLA_PROGRESS_KEY = 'quran-reading-tracker:bangla-progress';
@@ -56,68 +59,4 @@ async function readJson(key: string): Promise<unknown> {
 
 async function writeJson(key: string, value: unknown): Promise<void> {
   await AsyncStorage.setItem(key, JSON.stringify(value));
-}
-
-function isArabicProgress(value: unknown): value is ArabicProgress {
-  if (typeof value !== 'object' || value === null) {
-    return false;
-  }
-  const candidate = value as Record<string, unknown>;
-  return (
-    isSurahNumber(candidate.surah) &&
-    isPositiveInteger(candidate.ruku) &&
-    typeof candidate.completed === 'boolean' &&
-    isNonNegativeInteger(candidate.completedCount) &&
-    (typeof candidate.lastUpdatedAt === 'string' || candidate.lastUpdatedAt === null)
-  );
-}
-
-function isBanglaProgress(value: unknown): value is BanglaProgress {
-  if (typeof value !== 'object' || value === null) {
-    return false;
-  }
-  const candidate = value as Record<string, unknown>;
-  return (
-    isSurahNumber(candidate.surah) &&
-    isPositiveInteger(candidate.ayat) &&
-    typeof candidate.completed === 'boolean' &&
-    isNonNegativeInteger(candidate.completedCount) &&
-    (typeof candidate.lastUpdatedAt === 'string' || candidate.lastUpdatedAt === null)
-  );
-}
-
-function isReadingDays(value: unknown): value is ReadingDays {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    return false;
-  }
-  return Object.values(value as Record<string, unknown>).every(isReadingDay);
-}
-
-function isReadingDay(value: unknown): value is ReadingDay {
-  if (typeof value !== 'object' || value === null) {
-    return false;
-  }
-  const candidate = value as Record<string, unknown>;
-  return (
-    typeof candidate.date === 'string' &&
-    typeof candidate.arabicUpdated === 'boolean' &&
-    typeof candidate.banglaUpdated === 'boolean'
-  );
-}
-
-function isSurahNumber(value: unknown): boolean {
-  return (
-    typeof value === 'number' &&
-    Number.isInteger(value) &&
-    value >= 1 &&
-    value <= getAllSurahs().length
-  );
-}
-
-function isPositiveInteger(value: unknown): boolean {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 1;
-}
-
-function isNonNegativeInteger(value: unknown): boolean {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 0;
 }

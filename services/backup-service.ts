@@ -1,7 +1,9 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as DocumentPicker from 'expo-document-picker';
 import * as Clipboard from 'expo-clipboard';
+import { summarizeBackup, validateBackupData } from '../domain/data-validation';
 import {
   getArabicProgress,
   getBanglaProgress,
@@ -13,20 +15,17 @@ import {
 import { getHistoryEntries, setHistoryEntries } from './history-storage';
 import { getReminderSettings, setReminderSettings } from './notification-service';
 import { getThemePreference, setThemePreference } from './theme-storage';
-import type { ArabicProgress, BanglaProgress, ReadingDays } from '../types/progress';
-import type { HistoryEntry } from '../types/history';
-import type { ReminderSettings } from '../types/settings';
-import type { ThemePreference } from '../theme/colors';
+import type { BackupData, BackupSummary } from '../types/backup';
 
-export interface BackupData {
-  version: number;
-  exportedAt: string;
-  arabicProgress: ArabicProgress;
-  banglaProgress: BanglaProgress;
-  readingDays: ReadingDays;
-  history: HistoryEntry[];
-  reminderSettings: ReminderSettings;
-  themePreference: ThemePreference;
+export type { BackupData, BackupSummary };
+
+const PRE_RESTORE_BACKUP_KEY = 'quran-reading-tracker:pre-restore-backup';
+
+export interface ParsedBackup {
+  success: boolean;
+  data?: BackupData;
+  summary?: BackupSummary;
+  error?: string;
 }
 
 export async function createBackupJson(): Promise<string> {
@@ -60,33 +59,69 @@ export async function createBackupJson(): Promise<string> {
   return JSON.stringify(payload, null, 2);
 }
 
-export async function restoreFromJson(
-  jsonString: string,
-): Promise<{ success: boolean; error?: string }> {
+export function parseBackupJson(jsonString: string): ParsedBackup {
+  let parsed: unknown;
   try {
-    const parsed = JSON.parse(jsonString);
-    if (!isValidBackupData(parsed)) {
-      return { success: false, error: 'Invalid backup file format.' };
-    }
-
-    await Promise.all([
-      setArabicProgress(parsed.arabicProgress),
-      setBanglaProgress(parsed.banglaProgress),
-      setReadingDays(parsed.readingDays),
-      setHistoryEntries(parsed.history),
-      setReminderSettings(parsed.reminderSettings),
-      setThemePreference(parsed.themePreference),
-    ]);
-
-    return { success: true };
+    parsed = JSON.parse(jsonString);
   } catch {
     return { success: false, error: 'Failed to parse JSON backup.' };
   }
+  const validation = validateBackupData(parsed);
+  if (!validation.valid) {
+    return { success: false, error: validation.error };
+  }
+  const data = parsed as BackupData;
+  return { success: true, data, summary: summarizeBackup(data) };
+}
+
+export async function restoreFromJson(
+  jsonString: string,
+): Promise<{ success: boolean; error?: string; data?: BackupData }> {
+  const parsed = parseBackupJson(jsonString);
+  if (!parsed.success || !parsed.data) {
+    return { success: false, error: parsed.error || 'Invalid backup file format.' };
+  }
+  const data = parsed.data;
+  const snapshot = await createBackupJson();
+  try {
+    await AsyncStorage.setItem(PRE_RESTORE_BACKUP_KEY, snapshot);
+    await writeBackupData(data);
+    return { success: true, data };
+  } catch {
+    const rollback = parseBackupJson(snapshot);
+    if (rollback.success && rollback.data) {
+      try {
+        await writeBackupData(rollback.data);
+      } catch {
+        return {
+          success: false,
+          error:
+            'Restore failed and rollback also failed. Your pre-restore snapshot is kept on this device.',
+        };
+      }
+    }
+    return {
+      success: false,
+      error: 'Restore failed. Your previous data was restored from the pre-restore snapshot.',
+    };
+  }
+}
+
+async function writeBackupData(data: BackupData): Promise<void> {
+  await setArabicProgress(data.arabicProgress);
+  await setBanglaProgress(data.banglaProgress);
+  await setReadingDays(data.readingDays);
+  await setHistoryEntries(data.history);
+  await setReminderSettings(data.reminderSettings);
+  await setThemePreference(data.themePreference);
 }
 
 export async function exportBackupToFile(): Promise<{ success: boolean; error?: string }> {
   try {
     const isAvailable = await Sharing.isAvailableAsync();
+    if (!isAvailable) {
+      return { success: false, error: 'Sharing is not available on this device.' };
+    }
     const json = await createBackupJson();
     const dateStr = new Date().toISOString().slice(0, 10);
     const directory = FileSystem.cacheDirectory || FileSystem.documentDirectory;
@@ -96,21 +131,22 @@ export async function exportBackupToFile(): Promise<{ success: boolean; error?: 
       encoding: FileSystem.EncodingType.UTF8,
     });
 
-    if (isAvailable) {
-      await Sharing.shareAsync(fileUri, {
-        mimeType: 'application/json',
-        dialogTitle: 'Export Quran Reading Tracker Backup',
-        UTI: 'public.json',
-      });
-      return { success: true };
-    }
-    return { success: false, error: 'Sharing is not available on this device.' };
+    await Sharing.shareAsync(fileUri, {
+      mimeType: 'application/json',
+      dialogTitle: 'Export Quran Reading Tracker Backup',
+      UTI: 'public.json',
+    });
+    return { success: true };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : 'Export failed.' };
   }
 }
 
-export async function importBackupFromFile(): Promise<{ success: boolean; error?: string }> {
+export async function pickBackupFile(): Promise<{
+  success: boolean;
+  json?: string;
+  error?: string;
+}> {
   try {
     const result = await DocumentPicker.getDocumentAsync({
       type: 'application/json',
@@ -126,7 +162,7 @@ export async function importBackupFromFile(): Promise<{ success: boolean; error?
       encoding: FileSystem.EncodingType.UTF8,
     });
 
-    return await restoreFromJson(content);
+    return { success: true, json: content };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : 'Import failed.' };
   }
@@ -142,32 +178,21 @@ export async function copyBackupToClipboard(): Promise<{ success: boolean; error
   }
 }
 
-export async function restoreFromClipboard(): Promise<{ success: boolean; error?: string }> {
+export async function readBackupFromClipboard(): Promise<{
+  success: boolean;
+  json?: string;
+  error?: string;
+}> {
   try {
     const content = await Clipboard.getStringAsync();
     if (!content || !content.trim()) {
       return { success: false, error: 'Clipboard is empty.' };
     }
-    return await restoreFromJson(content.trim());
+    return { success: true, json: content.trim() };
   } catch (error) {
-    return { success: false, error: error instanceof Error ? error.message : 'Clipboard restore failed.' };
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Clipboard restore failed.',
+    };
   }
-}
-
-function isValidBackupData(data: unknown): data is BackupData {
-  if (typeof data !== 'object' || data === null) {
-    return false;
-  }
-  const candidate = data as Record<string, unknown>;
-  return (
-    typeof candidate.version === 'number' &&
-    typeof candidate.exportedAt === 'string' &&
-    typeof candidate.arabicProgress === 'object' &&
-    candidate.arabicProgress !== null &&
-    typeof candidate.banglaProgress === 'object' &&
-    candidate.banglaProgress !== null &&
-    typeof candidate.readingDays === 'object' &&
-    candidate.readingDays !== null &&
-    Array.isArray(candidate.history)
-  );
 }
