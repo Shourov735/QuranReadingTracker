@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Link, useFocusEffect } from 'expo-router';
+import { Link, useFocusEffect, useRouter } from 'expo-router';
 import {
   ActivityIndicator,
   Alert,
@@ -44,6 +44,7 @@ const navigationLinks = [
 ] as const;
 
 export default function HomeScreen() {
+  const router = useRouter();
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [arabicProgress, setArabicProgress] = useState<ArabicProgress | null>(null);
@@ -289,6 +290,7 @@ export default function HomeScreen() {
         allowStepper={true}
         onMarkDone={(step) => void handleMarkBanglaDone(step)}
         onReset={() => confirmReset('bangla')}
+        onRead={() => router.push('/read')}
       />
 
       <View style={styles.navigationSection}>

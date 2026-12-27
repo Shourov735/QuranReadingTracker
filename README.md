@@ -58,7 +58,16 @@ internet connection required.
 - **Theming**: Complete Light, Dark, and System theme support across all screens.
 - **Automated Tests**: Unit test suite powered by Vitest verifying domain logic,
   boundary rollovers, streak math, and backup validation.
-- **Offline & Private**: 100% offline, zero tracking, progress never leaves the device.
+- **Read Current Ayat**: From the Bangla card, read the current ayat in Arabic
+  with Bangla translation (আবু বকর যাকারিয়া by default; রোওয়াদ and
+  আল-মুখতাসার also available), footnotes behind a টীকা toggle, previous/next
+  browsing, and "Mark ayat done" advancing the track. Translation content is
+  provided by QuranEnc.com (IslamHouse) with attribution shown on the reading
+  screen; each surah is downloaded once and cached on the device for offline
+  reading. Content files are never committed to this repository.
+- **Offline & Private**: Tracking is 100% offline with zero tracking and
+  progress never leaves the device. The only network use is the optional
+  one-time-per-surah translation download described above.
 
 ## Screenshots
 

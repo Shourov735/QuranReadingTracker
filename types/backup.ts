@@ -2,6 +2,7 @@ import type { HistoryEntry } from './history';
 import type { ArabicProgress, BanglaProgress, ReadingDays } from './progress';
 import type { ReminderSettings } from './settings';
 import type { ThemePreference } from '../theme/colors';
+import type { TranslationKey } from './translation';
 
 export interface BackupData {
   version: number;
@@ -12,6 +13,7 @@ export interface BackupData {
   history: HistoryEntry[];
   reminderSettings: ReminderSettings;
   themePreference: ThemePreference;
+  translationPreference?: TranslationKey;
 }
 
 export interface BackupSummary {

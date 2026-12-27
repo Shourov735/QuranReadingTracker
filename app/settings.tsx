@@ -42,6 +42,12 @@ import {
 } from '../services/backup-service';
 import { appendHistoryEntry, clearAllHistory } from '../services/history-storage';
 import { createHistoryEntry } from '../types/history';
+import {
+  getTranslationPreference,
+  setTranslationPreference,
+} from '../services/quranenc-service';
+import type { TranslationKey } from '../types/translation';
+import { TRANSLATIONS } from '../types/translation';
 import type { ThemeColors, ThemePreference } from '../theme/colors';
 import { useTheme } from '../theme/theme-context';
 import type { ArabicProgress, BanglaProgress } from '../types/progress';
@@ -65,34 +71,39 @@ export default function SettingsScreen() {
   const [backupBusy, setBackupBusy] = useState(false);
   const [permissionGranted, setPermissionGranted] = useState(false);
   const [testNotificationBusy, setTestNotificationBusy] = useState(false);
+  const [translationKey, setTranslationKey] = useState<TranslationKey>('bengali_zakaria');
 
   const loadData = useCallback(async () => {
-    const [arabic, bangla, settings, granted] = await Promise.all([
+    const [arabic, bangla, settings, granted, storedTranslation] = await Promise.all([
       getArabicProgress(),
       getBanglaProgress(),
       getReminderSettings(),
       checkNotificationPermissions(),
+      getTranslationPreference(),
     ]);
     setArabicProgress(arabic);
     setBanglaProgress(bangla);
     setReminderSettingsState(settings);
     setPermissionGranted(granted);
+    setTranslationKey(storedTranslation);
   }, []);
 
   useEffect(() => {
     let active = true;
     (async () => {
-      const [arabic, bangla, settings, granted] = await Promise.all([
+      const [arabic, bangla, settings, granted, storedTranslation] = await Promise.all([
         getArabicProgress(),
         getBanglaProgress(),
         getReminderSettings(),
         checkNotificationPermissions(),
+        getTranslationPreference(),
       ]);
       if (active) {
         setArabicProgress(arabic);
         setBanglaProgress(bangla);
         setReminderSettingsState(settings);
         setPermissionGranted(granted);
+        setTranslationKey(storedTranslation);
       }
     })();
     return () => {
@@ -329,6 +340,10 @@ export default function SettingsScreen() {
               if (result.success && result.data) {
                 await loadData();
                 await setPreference(result.data.themePreference);
+                if (result.data.translationPreference) {
+                  await setTranslationPreference(result.data.translationPreference);
+                  setTranslationKey(result.data.translationPreference);
+                }
                 Alert.alert('Restored', 'Backup restored successfully.');
               } else {
                 Alert.alert('Restore failed', result.error || 'Failed to restore backup.');
@@ -494,6 +509,40 @@ export default function SettingsScreen() {
                     style={[styles.themeOptionLabel, selected && styles.themeOptionLabelSelected]}
                   >
                     {option.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Bangla Translation</Text>
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Translation for Read Ayat</Text>
+          <Text style={styles.cardBody}>
+            Used when reading ayat in the app. Content is downloaded from QuranEnc.com
+            once per surah and saved on this device for offline reading.
+          </Text>
+          <View style={styles.themeOptionsRow}>
+            {TRANSLATIONS.map((translation) => {
+              const selected = translationKey === translation.key;
+              return (
+                <Pressable
+                  key={translation.key}
+                  style={[styles.themeOption, selected && styles.themeOptionSelected]}
+                  onPress={() => {
+                    setTranslationKey(translation.key);
+                    void setTranslationPreference(translation.key);
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Translation: ${translation.label}`}
+                >
+                  <Text
+                    style={[styles.themeOptionLabel, selected && styles.themeOptionLabelSelected]}
+                  >
+                    {translation.label}
                   </Text>
                 </Pressable>
               );

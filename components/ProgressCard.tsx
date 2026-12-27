@@ -21,6 +21,7 @@ interface ProgressCardProps {
   allowStepper?: boolean;
   onMarkDone: (step: number) => void;
   onReset: () => void;
+  onRead?: () => void;
 }
 
 export default function ProgressCard({
@@ -41,6 +42,7 @@ export default function ProgressCard({
   allowStepper = false,
   onMarkDone,
   onReset,
+  onRead,
 }: ProgressCardProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -151,6 +153,17 @@ export default function ProgressCard({
                 </View>
               </View>
             </View>
+          )}
+
+          {onRead !== undefined && (
+            <Pressable
+              style={styles.readButton}
+              onPress={onRead}
+              accessibilityRole="button"
+              accessibilityLabel="Read current ayat"
+            >
+              <Text style={styles.readButtonLabel}>📖 Read current ayat</Text>
+            </Pressable>
           )}
 
           <Pressable
@@ -342,6 +355,19 @@ function createStyles(colors: ThemeColors) {
     },
     presetChipTextActive: {
       color: colors.accentText,
+    },
+    readButton: {
+      borderWidth: 1,
+      borderColor: colors.accent,
+      borderRadius: 10,
+      paddingVertical: 12,
+      alignItems: 'center',
+      marginTop: 8,
+    },
+    readButtonLabel: {
+      fontSize: 15,
+      fontWeight: '700',
+      color: colors.accent,
     },
     markDoneButton: {
       marginTop: 8,

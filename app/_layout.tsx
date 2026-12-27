@@ -25,6 +25,7 @@ function RootNavigator() {
         <Stack.Screen name="update-bangla" options={{ title: 'Update Bangla' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
         <Stack.Screen name="history" options={{ title: 'History' }} />
+        <Stack.Screen name="read" options={{ title: 'Read Ayat' }} />
       </Stack>
     </>
   );

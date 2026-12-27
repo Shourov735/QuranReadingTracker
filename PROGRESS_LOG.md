@@ -928,3 +928,58 @@ of the session, in this format:
   3. Home button busy state: split shared `isUpdating` into independent `isUpdatingArabic` and `isUpdatingBangla` in `app/index.tsx` so tapping one track's button does not blink/disable the other, and re-read `getReadingDays()` before recording the day.
 - Files: `package.json`, `package-lock.json`, `services/backup-service.ts`, `app/index.tsx`, `.eas/workflows/build-apk.yaml`, `.github/workflows/ci.yml`, `PROGRESS_LOG.md`.
 - Verified: `npm test` (33/33 passed), `npx tsc --noEmit` (clean), and owner device verification passed before merging to `master`.
+
+## Phase 17 — Read Current Ayat via QuranEnc (2026-12-27)
+- Built: First content phase, following IslamHouse/QuranEnc written
+  permission (Abdullah Radman email 2026-12-26: offline caching allowed,
+  attribution with version where text is shown, no rate limit/key, content
+  files must not be committed to this public repo, that email is the
+  Google Play written permission):
+  1. `types/translation.ts`: registry of three Bengali translations —
+     bengali_zakaria (default, v1.1.1), bengali_rwwad (Rowwad, v1.1.4),
+     bengali_mokhtasar (Al-Mukhtasar tafsir, v1.0.0) — each with the
+     attribution line in the format IslamHouse specified.
+  2. `domain/translation-logic.ts` (pure): HTML markup stripping for
+     display (words unaltered), ayat normalization including the known
+     bengali_zakaria v1.1.1 Surah Al-Kahf 18:32 bug (translation sits in
+     footnotes; moved verbatim as IslamHouse permitted), strict surah
+     response validation (exact ayat count/order/surah against metadata)
+     and cached-content validation (stale-version cache rejected).
+  3. `services/quranenc-service.ts`: cache-first surah fetch from
+     quranenc.com API, cached as files under documentDirectory
+     (quranenc/<key>/<surah>.json) because Zakaria Surah 2 is ~2.75 MB
+     raw, too large for comfortable AsyncStorage use. Fetch/parse failure
+     never touches progress data. Translation preference persisted in
+     AsyncStorage and included as an optional backup field (old backups
+     without it still restore).
+  4. `app/read.tsx`: reading screen for the Bangla track's current ayat —
+     Arabic text (RTL), translation, টীকা footnote toggle, attribution
+     line, offline/cache state, previous/next browsing across surah
+     boundaries (browsing never changes progress), translation picker,
+     and "Mark ayat done → next" which advances the Bangla track through
+     the existing domain/storage/history/streak path. Offline with no
+     cache shows a clear connect-once state with retry.
+  5. Home Bangla card gains "📖 Read current ayat"; Settings gains a
+     Bangla Translation picker section.
+- Files: `types/translation.ts` (new), `domain/translation-logic.ts`
+  (new), `services/quranenc-service.ts` (new), `app/read.tsx` (new),
+  `app/_layout.tsx`, `app/index.tsx`, `app/settings.tsx`,
+  `components/ProgressCard.tsx`, `types/backup.ts`,
+  `domain/data-validation.ts`, `services/backup-service.ts`,
+  `__tests__/translation-logic.test.ts` (new), `README.md`,
+  `PROGRESS_LOG.md`.
+- Decisions/deviations: Zakaria default per owner choice, picker-ready
+  architecture. Arabic-track reading is NOT in this phase: IslamHouse has
+  no ruku-boundary data, and boundaries must not be invented. Footnotes
+  are cached with the surah and shown behind a toggle. No new
+  dependencies; raw fetch instead of the official SDK.
+- Next phase should know: 41/41 Vitest tests pass, `npx tsc --noEmit`
+  clean, verified locally 2026-12-27. Owner device verification required
+  before merging to master: first-open download of current surah,
+  airplane-mode re-open from cache, translation switching (each key
+  downloads its own cache), 18:32 display if reachable, mark-done
+  advancing streak/history, attribution visible. Before each app
+  release, check for newer translation versions (IslamHouse condition);
+  rwwad version is checkable via translations/list, zakaria/mokhtasar
+  are unlisted keys so check manually.
+- Suggested commit message: `phase-17: read current ayat via QuranEnc`
