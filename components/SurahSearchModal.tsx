@@ -3,12 +3,12 @@ import {
   FlatList,
   Modal,
   Pressable,
-  SafeAreaView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { getAllSurahs } from '../data/quran-metadata';
 import { Ionicons } from '@expo/vector-icons';
 import { fonts } from '../theme/fonts';

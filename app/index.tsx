@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Link, useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import {
   ActivityIndicator,
   Alert,
@@ -40,7 +40,7 @@ import { appendHistoryEntry } from '../services/history-storage';
 import type { ArabicProgress, BanglaProgress, ReadingDays } from '../types/progress';
 import { createHistoryEntry } from '../types/history';
 
-const navigationLinks = [
+const navigationLinks: { href: '/update-arabic' | '/update-bangla' | '/history' | '/settings'; label: string; icon: 'create-outline' | 'time-outline' | 'settings-outline' }[] = [
   { href: '/update-arabic', label: 'Update Arabic', icon: 'create-outline' },
   { href: '/update-bangla', label: 'Update Bangla', icon: 'create-outline' },
   { href: '/history', label: 'History', icon: 'time-outline' },
@@ -348,8 +348,9 @@ export default function HomeScreen() {
         <SectionHeader icon="apps-outline" title="More" />
         <View style={styles.navigationGrid}>
           {navigationLinks.map((link) => (
-            <Link key={link.href} href={link.href} asChild>
               <Pressable
+                key={link.href}
+                onPress={() => router.push(link.href)}
                 style={({ pressed }) => [
                   styles.navigationTile,
                   pressed && styles.pressed,
@@ -363,7 +364,6 @@ export default function HomeScreen() {
                 <Text style={styles.navigationLinkLabel}>{link.label}</Text>
                 <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
               </Pressable>
-            </Link>
           ))}
         </View>
       </View>
