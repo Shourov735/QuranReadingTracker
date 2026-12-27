@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system/legacy';
+import { File } from 'expo-file-system';
 import * as DocumentPicker from 'expo-document-picker';
 import * as Clipboard from 'expo-clipboard';
 import { summarizeBackup, validateBackupData } from '../domain/data-validation';
@@ -149,8 +150,8 @@ export async function pickBackupFile(): Promise<{
 }> {
   try {
     const result = await DocumentPicker.getDocumentAsync({
-      type: 'application/json',
-      copyToCacheDirectory: true,
+      type: '*/*',
+      copyToCacheDirectory: false,
     });
 
     if (result.canceled || !result.assets || result.assets.length === 0) {
@@ -158,11 +159,13 @@ export async function pickBackupFile(): Promise<{
     }
 
     const fileUri = result.assets[0].uri;
-    const content = await FileSystem.readAsStringAsync(fileUri, {
-      encoding: FileSystem.EncodingType.UTF8,
-    });
+    const content = await new File(fileUri).text();
+    const trimmed = content.replace(/^\uFEFF/, '').trim();
+    if (!trimmed) {
+      return { success: false, error: 'Selected file is empty.' };
+    }
 
-    return { success: true, json: content };
+    return { success: true, json: trimmed };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : 'Import failed.' };
   }

@@ -918,3 +918,13 @@ of the session, in this format:
   validated locally because `eas workflow:validate` requires an Expo
   account; confirm on the next docs-only push that no APK build triggers.
 - Suggested commit message: `phase-16: data safety and streak integrity`
+
+---
+
+## Phase 16 follow-up — Device Verification Fixes (2026-12-27)
+- Built: Three fixes discovered during physical-device verification on Infinix X6837 (Android 13, Expo Go 57.0.9):
+  1. Expo Go 57.0.9 compatibility: updated `react-native-reanimated` (`4.5.0` → `4.5.1`) and `react-native-worklets` (`0.10.0` → `0.10.1`) to match the newer Expo Go 57.0.9 native binaries (resolves immediate launch crash after bundling).
+  2. Backup file import fix: switched `pickBackupFile()` in `services/backup-service.ts` to `type: '*/*'`, `copyToCacheDirectory: false`, BOM/whitespace trimming, and the modern `expo-file-system` `File` API (`new File(fileUri).text()`) instead of `expo-file-system/legacy`'s `readAsStringAsync` (which threw `isn't readable` on `host.exp.exponent/cache/DocumentPicker/...` in Expo Go Android).
+  3. Home button busy state: split shared `isUpdating` into independent `isUpdatingArabic` and `isUpdatingBangla` in `app/index.tsx` so tapping one track's button does not blink/disable the other, and re-read `getReadingDays()` before recording the day.
+- Files: `package.json`, `package-lock.json`, `services/backup-service.ts`, `app/index.tsx`, `.eas/workflows/build-apk.yaml`, `.github/workflows/ci.yml`, `PROGRESS_LOG.md`.
+- Verified: `npm test` (33/33 passed), `npx tsc --noEmit` (clean), and owner device verification passed before merging to `master`.

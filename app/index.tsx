@@ -49,7 +49,8 @@ export default function HomeScreen() {
   const [arabicProgress, setArabicProgress] = useState<ArabicProgress | null>(null);
   const [banglaProgress, setBanglaProgress] = useState<BanglaProgress | null>(null);
   const [readingDays, setReadingDays] = useState<ReadingDays>({});
-  const [isUpdating, setIsUpdating] = useState(false);
+  const [isUpdatingArabic, setIsUpdatingArabic] = useState(false);
+  const [isUpdatingBangla, setIsUpdatingBangla] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -73,10 +74,10 @@ export default function HomeScreen() {
   );
 
   const handleMarkArabicDone = useCallback(async () => {
-    if (arabicProgress === null || isUpdating) {
+    if (arabicProgress === null || isUpdatingArabic) {
       return;
     }
-    setIsUpdating(true);
+    setIsUpdatingArabic(true);
     try {
       const todayKey = formatDateKey(new Date());
       const next = advanceRuku(arabicProgress);
@@ -84,7 +85,8 @@ export default function HomeScreen() {
         return;
       }
       await persistArabicProgress(next);
-      const nextDays = recordReadingDay(readingDays, 'arabic', todayKey);
+      const currentDays = await getReadingDays();
+      const nextDays = recordReadingDay(currentDays, 'arabic', todayKey);
       await persistReadingDays(nextDays);
       setArabicProgress(next);
       setReadingDays(nextDays);
@@ -103,16 +105,16 @@ export default function HomeScreen() {
     } catch {
       Alert.alert('Update failed', 'Your progress could not be saved. Please try again.');
     } finally {
-      setIsUpdating(false);
+      setIsUpdatingArabic(false);
     }
-  }, [arabicProgress, isUpdating, readingDays]);
+  }, [arabicProgress, isUpdatingArabic]);
 
   const handleMarkBanglaDone = useCallback(
     async (count: number = 1) => {
-      if (banglaProgress === null || isUpdating) {
+      if (banglaProgress === null || isUpdatingBangla) {
         return;
       }
-      setIsUpdating(true);
+      setIsUpdatingBangla(true);
       try {
         const todayKey = formatDateKey(new Date());
         const next = advanceAyats(banglaProgress, count);
@@ -120,7 +122,8 @@ export default function HomeScreen() {
           return;
         }
         await persistBanglaProgress(next);
-        const nextDays = recordReadingDay(readingDays, 'bangla', todayKey);
+        const currentDays = await getReadingDays();
+        const nextDays = recordReadingDay(currentDays, 'bangla', todayKey);
         await persistReadingDays(nextDays);
         setBanglaProgress(next);
         setReadingDays(nextDays);
@@ -139,10 +142,10 @@ export default function HomeScreen() {
       } catch {
         Alert.alert('Update failed', 'Your progress could not be saved. Please try again.');
       } finally {
-        setIsUpdating(false);
+        setIsUpdatingBangla(false);
       }
     },
-    [banglaProgress, isUpdating, readingDays],
+    [banglaProgress, isUpdatingBangla],
   );
 
   const performReset = useCallback(
@@ -263,7 +266,7 @@ export default function HomeScreen() {
         lastUpdatedAt={arabicProgress.lastUpdatedAt}
         surahPercent={arabicStats.surahPercent}
         totalQuranPercent={arabicStats.totalQuranPercent}
-        disabled={isUpdating}
+        disabled={isUpdatingArabic}
         onMarkDone={() => void handleMarkArabicDone()}
         onReset={() => confirmReset('arabic')}
       />
@@ -282,7 +285,7 @@ export default function HomeScreen() {
         lastUpdatedAt={banglaProgress.lastUpdatedAt}
         surahPercent={banglaStats.surahPercent}
         totalQuranPercent={banglaStats.totalQuranPercent}
-        disabled={isUpdating}
+        disabled={isUpdatingBangla}
         allowStepper={true}
         onMarkDone={(step) => void handleMarkBanglaDone(step)}
         onReset={() => confirmReset('bangla')}
