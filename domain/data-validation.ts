@@ -9,6 +9,7 @@ import type {
 } from '../types/progress';
 import type { ReminderSettings } from '../types/settings';
 import type { ThemePreference } from '../theme/colors';
+import { isTranslationKey } from '../types/translation';
 
 export type ValidationResult =
   | { valid: true }
@@ -130,6 +131,12 @@ export function validateBackupData(value: unknown): ValidationResult {
   }
   if (!isThemePreference(value.themePreference)) {
     return invalid('Theme preference is invalid.');
+  }
+  if (
+    value.translationPreference !== undefined &&
+    !isTranslationKey(value.translationPreference)
+  ) {
+    return invalid('Translation preference is invalid.');
   }
   return { valid: true };
 }

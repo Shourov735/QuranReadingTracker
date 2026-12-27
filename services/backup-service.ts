@@ -16,6 +16,10 @@ import {
 import { getHistoryEntries, setHistoryEntries } from './history-storage';
 import { getReminderSettings, setReminderSettings } from './notification-service';
 import { getThemePreference, setThemePreference } from './theme-storage';
+import {
+  getTranslationPreference,
+  setTranslationPreference,
+} from './quranenc-service';
 import type { BackupData, BackupSummary } from '../types/backup';
 
 export type { BackupData, BackupSummary };
@@ -37,6 +41,7 @@ export async function createBackupJson(): Promise<string> {
     history,
     reminderSettings,
     themePreference,
+    translationPreference,
   ] = await Promise.all([
     getArabicProgress(),
     getBanglaProgress(),
@@ -44,6 +49,7 @@ export async function createBackupJson(): Promise<string> {
     getHistoryEntries(),
     getReminderSettings(),
     getThemePreference(),
+    getTranslationPreference(),
   ]);
 
   const payload: BackupData = {
@@ -55,6 +61,7 @@ export async function createBackupJson(): Promise<string> {
     history: [...history].reverse(),
     reminderSettings,
     themePreference,
+    translationPreference,
   };
 
   return JSON.stringify(payload, null, 2);
@@ -115,6 +122,9 @@ async function writeBackupData(data: BackupData): Promise<void> {
   await setHistoryEntries(data.history);
   await setReminderSettings(data.reminderSettings);
   await setThemePreference(data.themePreference);
+  if (data.translationPreference) {
+    await setTranslationPreference(data.translationPreference);
+  }
 }
 
 export async function exportBackupToFile(): Promise<{ success: boolean; error?: string }> {
