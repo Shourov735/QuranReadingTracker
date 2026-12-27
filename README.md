@@ -65,6 +65,14 @@ internet connection required.
   provided by QuranEnc.com (IslamHouse) with attribution shown on the reading
   screen; each surah is downloaded once and cached on the device for offline
   reading. Content files are never committed to this repository.
+- **Read Current Ruku**: From the Arabic card, read the current ruku's ayat
+  in Arabic (optional Bangla translation toggle), with previous/next ruku
+  browsing and "Mark ruku done" advancing the Arabic track. Ruku boundaries
+  (556 rukus) come from the Tanzil Quran metadata (quran-data.xml v1.0,
+  CC-BY, tanzil.net), verified against this app's surah metadata.
+- **Hadith of the Day**: A daily Bangla hadith on the home screen from
+  HadeethEnc.com (IslamHouse), with attribution, grade, optional
+  explanation, and on-device caching for offline viewing.
 - **Offline & Private**: Tracking is 100% offline with zero tracking and
   progress never leaves the device. The only network use is the optional
   one-time-per-surah translation download described above.

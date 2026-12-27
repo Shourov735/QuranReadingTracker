@@ -22,6 +22,7 @@ interface ProgressCardProps {
   onMarkDone: (step: number) => void;
   onReset: () => void;
   onRead?: () => void;
+  readLabel?: string;
 }
 
 export default function ProgressCard({
@@ -43,6 +44,7 @@ export default function ProgressCard({
   onMarkDone,
   onReset,
   onRead,
+  readLabel = '📖 Read current ayat',
 }: ProgressCardProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -160,9 +162,9 @@ export default function ProgressCard({
               style={styles.readButton}
               onPress={onRead}
               accessibilityRole="button"
-              accessibilityLabel="Read current ayat"
+              accessibilityLabel={readLabel}
             >
-              <Text style={styles.readButtonLabel}>📖 Read current ayat</Text>
+              <Text style={styles.readButtonLabel}>{readLabel}</Text>
             </Pressable>
           )}
 

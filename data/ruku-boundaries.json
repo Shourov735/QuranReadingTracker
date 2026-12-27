@@ -1,0 +1,3358 @@
+{
+ "source": "Tanzil Quran metadata (quran-data.xml v1.0), Tanzil.net",
+ "license": "CC-BY",
+ "sourceUrl": "https://tanzil.net/res/text/metadata/quran-data.xml",
+ "totalRukus": 556,
+ "surahs": [
+  {
+   "surah": 1,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 7
+    }
+   ]
+  },
+  {
+   "surah": 2,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 7
+    },
+    {
+     "ruku": 2,
+     "startAyat": 8,
+     "endAyat": 20
+    },
+    {
+     "ruku": 3,
+     "startAyat": 21,
+     "endAyat": 29
+    },
+    {
+     "ruku": 4,
+     "startAyat": 30,
+     "endAyat": 39
+    },
+    {
+     "ruku": 5,
+     "startAyat": 40,
+     "endAyat": 46
+    },
+    {
+     "ruku": 6,
+     "startAyat": 47,
+     "endAyat": 59
+    },
+    {
+     "ruku": 7,
+     "startAyat": 60,
+     "endAyat": 61
+    },
+    {
+     "ruku": 8,
+     "startAyat": 62,
+     "endAyat": 71
+    },
+    {
+     "ruku": 9,
+     "startAyat": 72,
+     "endAyat": 82
+    },
+    {
+     "ruku": 10,
+     "startAyat": 83,
+     "endAyat": 86
+    },
+    {
+     "ruku": 11,
+     "startAyat": 87,
+     "endAyat": 96
+    },
+    {
+     "ruku": 12,
+     "startAyat": 97,
+     "endAyat": 103
+    },
+    {
+     "ruku": 13,
+     "startAyat": 104,
+     "endAyat": 112
+    },
+    {
+     "ruku": 14,
+     "startAyat": 113,
+     "endAyat": 121
+    },
+    {
+     "ruku": 15,
+     "startAyat": 122,
+     "endAyat": 129
+    },
+    {
+     "ruku": 16,
+     "startAyat": 130,
+     "endAyat": 141
+    },
+    {
+     "ruku": 17,
+     "startAyat": 142,
+     "endAyat": 147
+    },
+    {
+     "ruku": 18,
+     "startAyat": 148,
+     "endAyat": 152
+    },
+    {
+     "ruku": 19,
+     "startAyat": 153,
+     "endAyat": 163
+    },
+    {
+     "ruku": 20,
+     "startAyat": 164,
+     "endAyat": 167
+    },
+    {
+     "ruku": 21,
+     "startAyat": 168,
+     "endAyat": 176
+    },
+    {
+     "ruku": 22,
+     "startAyat": 177,
+     "endAyat": 182
+    },
+    {
+     "ruku": 23,
+     "startAyat": 183,
+     "endAyat": 188
+    },
+    {
+     "ruku": 24,
+     "startAyat": 189,
+     "endAyat": 196
+    },
+    {
+     "ruku": 25,
+     "startAyat": 197,
+     "endAyat": 210
+    },
+    {
+     "ruku": 26,
+     "startAyat": 211,
+     "endAyat": 216
+    },
+    {
+     "ruku": 27,
+     "startAyat": 217,
+     "endAyat": 221
+    },
+    {
+     "ruku": 28,
+     "startAyat": 222,
+     "endAyat": 228
+    },
+    {
+     "ruku": 29,
+     "startAyat": 229,
+     "endAyat": 231
+    },
+    {
+     "ruku": 30,
+     "startAyat": 232,
+     "endAyat": 235
+    },
+    {
+     "ruku": 31,
+     "startAyat": 236,
+     "endAyat": 242
+    },
+    {
+     "ruku": 32,
+     "startAyat": 243,
+     "endAyat": 248
+    },
+    {
+     "ruku": 33,
+     "startAyat": 249,
+     "endAyat": 253
+    },
+    {
+     "ruku": 34,
+     "startAyat": 254,
+     "endAyat": 257
+    },
+    {
+     "ruku": 35,
+     "startAyat": 258,
+     "endAyat": 260
+    },
+    {
+     "ruku": 36,
+     "startAyat": 261,
+     "endAyat": 266
+    },
+    {
+     "ruku": 37,
+     "startAyat": 267,
+     "endAyat": 273
+    },
+    {
+     "ruku": 38,
+     "startAyat": 274,
+     "endAyat": 281
+    },
+    {
+     "ruku": 39,
+     "startAyat": 282,
+     "endAyat": 283
+    },
+    {
+     "ruku": 40,
+     "startAyat": 284,
+     "endAyat": 286
+    }
+   ]
+  },
+  {
+   "surah": 3,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 9
+    },
+    {
+     "ruku": 2,
+     "startAyat": 10,
+     "endAyat": 20
+    },
+    {
+     "ruku": 3,
+     "startAyat": 21,
+     "endAyat": 30
+    },
+    {
+     "ruku": 4,
+     "startAyat": 31,
+     "endAyat": 41
+    },
+    {
+     "ruku": 5,
+     "startAyat": 42,
+     "endAyat": 54
+    },
+    {
+     "ruku": 6,
+     "startAyat": 55,
+     "endAyat": 63
+    },
+    {
+     "ruku": 7,
+     "startAyat": 64,
+     "endAyat": 71
+    },
+    {
+     "ruku": 8,
+     "startAyat": 72,
+     "endAyat": 80
+    },
+    {
+     "ruku": 9,
+     "startAyat": 81,
+     "endAyat": 91
+    },
+    {
+     "ruku": 10,
+     "startAyat": 92,
+     "endAyat": 101
+    },
+    {
+     "ruku": 11,
+     "startAyat": 102,
+     "endAyat": 109
+    },
+    {
+     "ruku": 12,
+     "startAyat": 110,
+     "endAyat": 120
+    },
+    {
+     "ruku": 13,
+     "startAyat": 121,
+     "endAyat": 129
+    },
+    {
+     "ruku": 14,
+     "startAyat": 130,
+     "endAyat": 143
+    },
+    {
+     "ruku": 15,
+     "startAyat": 144,
+     "endAyat": 148
+    },
+    {
+     "ruku": 16,
+     "startAyat": 149,
+     "endAyat": 155
+    },
+    {
+     "ruku": 17,
+     "startAyat": 156,
+     "endAyat": 171
+    },
+    {
+     "ruku": 18,
+     "startAyat": 172,
+     "endAyat": 180
+    },
+    {
+     "ruku": 19,
+     "startAyat": 181,
+     "endAyat": 189
+    },
+    {
+     "ruku": 20,
+     "startAyat": 190,
+     "endAyat": 200
+    }
+   ]
+  },
+  {
+   "surah": 4,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 14
+    },
+    {
+     "ruku": 3,
+     "startAyat": 15,
+     "endAyat": 22
+    },
+    {
+     "ruku": 4,
+     "startAyat": 23,
+     "endAyat": 25
+    },
+    {
+     "ruku": 5,
+     "startAyat": 26,
+     "endAyat": 33
+    },
+    {
+     "ruku": 6,
+     "startAyat": 34,
+     "endAyat": 42
+    },
+    {
+     "ruku": 7,
+     "startAyat": 43,
+     "endAyat": 50
+    },
+    {
+     "ruku": 8,
+     "startAyat": 51,
+     "endAyat": 59
+    },
+    {
+     "ruku": 9,
+     "startAyat": 60,
+     "endAyat": 70
+    },
+    {
+     "ruku": 10,
+     "startAyat": 71,
+     "endAyat": 76
+    },
+    {
+     "ruku": 11,
+     "startAyat": 77,
+     "endAyat": 87
+    },
+    {
+     "ruku": 12,
+     "startAyat": 88,
+     "endAyat": 91
+    },
+    {
+     "ruku": 13,
+     "startAyat": 92,
+     "endAyat": 96
+    },
+    {
+     "ruku": 14,
+     "startAyat": 97,
+     "endAyat": 100
+    },
+    {
+     "ruku": 15,
+     "startAyat": 101,
+     "endAyat": 104
+    },
+    {
+     "ruku": 16,
+     "startAyat": 105,
+     "endAyat": 112
+    },
+    {
+     "ruku": 17,
+     "startAyat": 113,
+     "endAyat": 115
+    },
+    {
+     "ruku": 18,
+     "startAyat": 116,
+     "endAyat": 126
+    },
+    {
+     "ruku": 19,
+     "startAyat": 127,
+     "endAyat": 134
+    },
+    {
+     "ruku": 20,
+     "startAyat": 135,
+     "endAyat": 141
+    },
+    {
+     "ruku": 21,
+     "startAyat": 142,
+     "endAyat": 152
+    },
+    {
+     "ruku": 22,
+     "startAyat": 153,
+     "endAyat": 162
+    },
+    {
+     "ruku": 23,
+     "startAyat": 163,
+     "endAyat": 171
+    },
+    {
+     "ruku": 24,
+     "startAyat": 172,
+     "endAyat": 176
+    }
+   ]
+  },
+  {
+   "surah": 5,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 5
+    },
+    {
+     "ruku": 2,
+     "startAyat": 6,
+     "endAyat": 11
+    },
+    {
+     "ruku": 3,
+     "startAyat": 12,
+     "endAyat": 19
+    },
+    {
+     "ruku": 4,
+     "startAyat": 20,
+     "endAyat": 26
+    },
+    {
+     "ruku": 5,
+     "startAyat": 27,
+     "endAyat": 34
+    },
+    {
+     "ruku": 6,
+     "startAyat": 35,
+     "endAyat": 43
+    },
+    {
+     "ruku": 7,
+     "startAyat": 44,
+     "endAyat": 50
+    },
+    {
+     "ruku": 8,
+     "startAyat": 51,
+     "endAyat": 56
+    },
+    {
+     "ruku": 9,
+     "startAyat": 57,
+     "endAyat": 66
+    },
+    {
+     "ruku": 10,
+     "startAyat": 67,
+     "endAyat": 77
+    },
+    {
+     "ruku": 11,
+     "startAyat": 78,
+     "endAyat": 86
+    },
+    {
+     "ruku": 12,
+     "startAyat": 87,
+     "endAyat": 93
+    },
+    {
+     "ruku": 13,
+     "startAyat": 94,
+     "endAyat": 100
+    },
+    {
+     "ruku": 14,
+     "startAyat": 101,
+     "endAyat": 108
+    },
+    {
+     "ruku": 15,
+     "startAyat": 109,
+     "endAyat": 115
+    },
+    {
+     "ruku": 16,
+     "startAyat": 116,
+     "endAyat": 120
+    }
+   ]
+  },
+  {
+   "surah": 6,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 20
+    },
+    {
+     "ruku": 3,
+     "startAyat": 21,
+     "endAyat": 30
+    },
+    {
+     "ruku": 4,
+     "startAyat": 31,
+     "endAyat": 41
+    },
+    {
+     "ruku": 5,
+     "startAyat": 42,
+     "endAyat": 50
+    },
+    {
+     "ruku": 6,
+     "startAyat": 51,
+     "endAyat": 55
+    },
+    {
+     "ruku": 7,
+     "startAyat": 56,
+     "endAyat": 60
+    },
+    {
+     "ruku": 8,
+     "startAyat": 61,
+     "endAyat": 70
+    },
+    {
+     "ruku": 9,
+     "startAyat": 71,
+     "endAyat": 82
+    },
+    {
+     "ruku": 10,
+     "startAyat": 83,
+     "endAyat": 90
+    },
+    {
+     "ruku": 11,
+     "startAyat": 91,
+     "endAyat": 94
+    },
+    {
+     "ruku": 12,
+     "startAyat": 95,
+     "endAyat": 100
+    },
+    {
+     "ruku": 13,
+     "startAyat": 101,
+     "endAyat": 110
+    },
+    {
+     "ruku": 14,
+     "startAyat": 111,
+     "endAyat": 121
+    },
+    {
+     "ruku": 15,
+     "startAyat": 122,
+     "endAyat": 129
+    },
+    {
+     "ruku": 16,
+     "startAyat": 130,
+     "endAyat": 140
+    },
+    {
+     "ruku": 17,
+     "startAyat": 141,
+     "endAyat": 144
+    },
+    {
+     "ruku": 18,
+     "startAyat": 145,
+     "endAyat": 150
+    },
+    {
+     "ruku": 19,
+     "startAyat": 151,
+     "endAyat": 154
+    },
+    {
+     "ruku": 20,
+     "startAyat": 155,
+     "endAyat": 165
+    }
+   ]
+  },
+  {
+   "surah": 7,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 25
+    },
+    {
+     "ruku": 3,
+     "startAyat": 26,
+     "endAyat": 31
+    },
+    {
+     "ruku": 4,
+     "startAyat": 32,
+     "endAyat": 39
+    },
+    {
+     "ruku": 5,
+     "startAyat": 40,
+     "endAyat": 47
+    },
+    {
+     "ruku": 6,
+     "startAyat": 48,
+     "endAyat": 53
+    },
+    {
+     "ruku": 7,
+     "startAyat": 54,
+     "endAyat": 58
+    },
+    {
+     "ruku": 8,
+     "startAyat": 59,
+     "endAyat": 64
+    },
+    {
+     "ruku": 9,
+     "startAyat": 65,
+     "endAyat": 72
+    },
+    {
+     "ruku": 10,
+     "startAyat": 73,
+     "endAyat": 84
+    },
+    {
+     "ruku": 11,
+     "startAyat": 85,
+     "endAyat": 93
+    },
+    {
+     "ruku": 12,
+     "startAyat": 94,
+     "endAyat": 99
+    },
+    {
+     "ruku": 13,
+     "startAyat": 100,
+     "endAyat": 108
+    },
+    {
+     "ruku": 14,
+     "startAyat": 109,
+     "endAyat": 126
+    },
+    {
+     "ruku": 15,
+     "startAyat": 127,
+     "endAyat": 129
+    },
+    {
+     "ruku": 16,
+     "startAyat": 130,
+     "endAyat": 141
+    },
+    {
+     "ruku": 17,
+     "startAyat": 142,
+     "endAyat": 147
+    },
+    {
+     "ruku": 18,
+     "startAyat": 148,
+     "endAyat": 151
+    },
+    {
+     "ruku": 19,
+     "startAyat": 152,
+     "endAyat": 157
+    },
+    {
+     "ruku": 20,
+     "startAyat": 158,
+     "endAyat": 162
+    },
+    {
+     "ruku": 21,
+     "startAyat": 163,
+     "endAyat": 171
+    },
+    {
+     "ruku": 22,
+     "startAyat": 172,
+     "endAyat": 181
+    },
+    {
+     "ruku": 23,
+     "startAyat": 182,
+     "endAyat": 188
+    },
+    {
+     "ruku": 24,
+     "startAyat": 189,
+     "endAyat": 206
+    }
+   ]
+  },
+  {
+   "surah": 8,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 19
+    },
+    {
+     "ruku": 3,
+     "startAyat": 20,
+     "endAyat": 28
+    },
+    {
+     "ruku": 4,
+     "startAyat": 29,
+     "endAyat": 37
+    },
+    {
+     "ruku": 5,
+     "startAyat": 38,
+     "endAyat": 44
+    },
+    {
+     "ruku": 6,
+     "startAyat": 45,
+     "endAyat": 48
+    },
+    {
+     "ruku": 7,
+     "startAyat": 49,
+     "endAyat": 58
+    },
+    {
+     "ruku": 8,
+     "startAyat": 59,
+     "endAyat": 64
+    },
+    {
+     "ruku": 9,
+     "startAyat": 65,
+     "endAyat": 69
+    },
+    {
+     "ruku": 10,
+     "startAyat": 70,
+     "endAyat": 75
+    }
+   ]
+  },
+  {
+   "surah": 9,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 6
+    },
+    {
+     "ruku": 2,
+     "startAyat": 7,
+     "endAyat": 16
+    },
+    {
+     "ruku": 3,
+     "startAyat": 17,
+     "endAyat": 24
+    },
+    {
+     "ruku": 4,
+     "startAyat": 25,
+     "endAyat": 29
+    },
+    {
+     "ruku": 5,
+     "startAyat": 30,
+     "endAyat": 37
+    },
+    {
+     "ruku": 6,
+     "startAyat": 38,
+     "endAyat": 42
+    },
+    {
+     "ruku": 7,
+     "startAyat": 43,
+     "endAyat": 59
+    },
+    {
+     "ruku": 8,
+     "startAyat": 60,
+     "endAyat": 66
+    },
+    {
+     "ruku": 9,
+     "startAyat": 67,
+     "endAyat": 72
+    },
+    {
+     "ruku": 10,
+     "startAyat": 73,
+     "endAyat": 80
+    },
+    {
+     "ruku": 11,
+     "startAyat": 81,
+     "endAyat": 89
+    },
+    {
+     "ruku": 12,
+     "startAyat": 90,
+     "endAyat": 99
+    },
+    {
+     "ruku": 13,
+     "startAyat": 100,
+     "endAyat": 110
+    },
+    {
+     "ruku": 14,
+     "startAyat": 111,
+     "endAyat": 118
+    },
+    {
+     "ruku": 15,
+     "startAyat": 119,
+     "endAyat": 122
+    },
+    {
+     "ruku": 16,
+     "startAyat": 123,
+     "endAyat": 129
+    }
+   ]
+  },
+  {
+   "surah": 10,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 20
+    },
+    {
+     "ruku": 3,
+     "startAyat": 21,
+     "endAyat": 30
+    },
+    {
+     "ruku": 4,
+     "startAyat": 31,
+     "endAyat": 40
+    },
+    {
+     "ruku": 5,
+     "startAyat": 41,
+     "endAyat": 53
+    },
+    {
+     "ruku": 6,
+     "startAyat": 54,
+     "endAyat": 60
+    },
+    {
+     "ruku": 7,
+     "startAyat": 61,
+     "endAyat": 70
+    },
+    {
+     "ruku": 8,
+     "startAyat": 71,
+     "endAyat": 82
+    },
+    {
+     "ruku": 9,
+     "startAyat": 83,
+     "endAyat": 92
+    },
+    {
+     "ruku": 10,
+     "startAyat": 93,
+     "endAyat": 103
+    },
+    {
+     "ruku": 11,
+     "startAyat": 104,
+     "endAyat": 109
+    }
+   ]
+  },
+  {
+   "surah": 11,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 8
+    },
+    {
+     "ruku": 2,
+     "startAyat": 9,
+     "endAyat": 24
+    },
+    {
+     "ruku": 3,
+     "startAyat": 25,
+     "endAyat": 35
+    },
+    {
+     "ruku": 4,
+     "startAyat": 36,
+     "endAyat": 49
+    },
+    {
+     "ruku": 5,
+     "startAyat": 50,
+     "endAyat": 60
+    },
+    {
+     "ruku": 6,
+     "startAyat": 61,
+     "endAyat": 68
+    },
+    {
+     "ruku": 7,
+     "startAyat": 69,
+     "endAyat": 83
+    },
+    {
+     "ruku": 8,
+     "startAyat": 84,
+     "endAyat": 95
+    },
+    {
+     "ruku": 9,
+     "startAyat": 96,
+     "endAyat": 109
+    },
+    {
+     "ruku": 10,
+     "startAyat": 110,
+     "endAyat": 123
+    }
+   ]
+  },
+  {
+   "surah": 12,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 6
+    },
+    {
+     "ruku": 2,
+     "startAyat": 7,
+     "endAyat": 20
+    },
+    {
+     "ruku": 3,
+     "startAyat": 21,
+     "endAyat": 29
+    },
+    {
+     "ruku": 4,
+     "startAyat": 30,
+     "endAyat": 35
+    },
+    {
+     "ruku": 5,
+     "startAyat": 36,
+     "endAyat": 42
+    },
+    {
+     "ruku": 6,
+     "startAyat": 43,
+     "endAyat": 49
+    },
+    {
+     "ruku": 7,
+     "startAyat": 50,
+     "endAyat": 57
+    },
+    {
+     "ruku": 8,
+     "startAyat": 58,
+     "endAyat": 68
+    },
+    {
+     "ruku": 9,
+     "startAyat": 69,
+     "endAyat": 79
+    },
+    {
+     "ruku": 10,
+     "startAyat": 80,
+     "endAyat": 93
+    },
+    {
+     "ruku": 11,
+     "startAyat": 94,
+     "endAyat": 104
+    },
+    {
+     "ruku": 12,
+     "startAyat": 105,
+     "endAyat": 111
+    }
+   ]
+  },
+  {
+   "surah": 13,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 7
+    },
+    {
+     "ruku": 2,
+     "startAyat": 8,
+     "endAyat": 18
+    },
+    {
+     "ruku": 3,
+     "startAyat": 19,
+     "endAyat": 26
+    },
+    {
+     "ruku": 4,
+     "startAyat": 27,
+     "endAyat": 31
+    },
+    {
+     "ruku": 5,
+     "startAyat": 32,
+     "endAyat": 37
+    },
+    {
+     "ruku": 6,
+     "startAyat": 38,
+     "endAyat": 43
+    }
+   ]
+  },
+  {
+   "surah": 14,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 6
+    },
+    {
+     "ruku": 2,
+     "startAyat": 7,
+     "endAyat": 12
+    },
+    {
+     "ruku": 3,
+     "startAyat": 13,
+     "endAyat": 21
+    },
+    {
+     "ruku": 4,
+     "startAyat": 22,
+     "endAyat": 27
+    },
+    {
+     "ruku": 5,
+     "startAyat": 28,
+     "endAyat": 34
+    },
+    {
+     "ruku": 6,
+     "startAyat": 35,
+     "endAyat": 41
+    },
+    {
+     "ruku": 7,
+     "startAyat": 42,
+     "endAyat": 52
+    }
+   ]
+  },
+  {
+   "surah": 15,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 15
+    },
+    {
+     "ruku": 2,
+     "startAyat": 16,
+     "endAyat": 25
+    },
+    {
+     "ruku": 3,
+     "startAyat": 26,
+     "endAyat": 44
+    },
+    {
+     "ruku": 4,
+     "startAyat": 45,
+     "endAyat": 60
+    },
+    {
+     "ruku": 5,
+     "startAyat": 61,
+     "endAyat": 79
+    },
+    {
+     "ruku": 6,
+     "startAyat": 80,
+     "endAyat": 99
+    }
+   ]
+  },
+  {
+   "surah": 16,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 9
+    },
+    {
+     "ruku": 2,
+     "startAyat": 10,
+     "endAyat": 21
+    },
+    {
+     "ruku": 3,
+     "startAyat": 22,
+     "endAyat": 25
+    },
+    {
+     "ruku": 4,
+     "startAyat": 26,
+     "endAyat": 34
+    },
+    {
+     "ruku": 5,
+     "startAyat": 35,
+     "endAyat": 40
+    },
+    {
+     "ruku": 6,
+     "startAyat": 41,
+     "endAyat": 50
+    },
+    {
+     "ruku": 7,
+     "startAyat": 51,
+     "endAyat": 60
+    },
+    {
+     "ruku": 8,
+     "startAyat": 61,
+     "endAyat": 65
+    },
+    {
+     "ruku": 9,
+     "startAyat": 66,
+     "endAyat": 70
+    },
+    {
+     "ruku": 10,
+     "startAyat": 71,
+     "endAyat": 76
+    },
+    {
+     "ruku": 11,
+     "startAyat": 77,
+     "endAyat": 83
+    },
+    {
+     "ruku": 12,
+     "startAyat": 84,
+     "endAyat": 89
+    },
+    {
+     "ruku": 13,
+     "startAyat": 90,
+     "endAyat": 100
+    },
+    {
+     "ruku": 14,
+     "startAyat": 101,
+     "endAyat": 110
+    },
+    {
+     "ruku": 15,
+     "startAyat": 111,
+     "endAyat": 119
+    },
+    {
+     "ruku": 16,
+     "startAyat": 120,
+     "endAyat": 128
+    }
+   ]
+  },
+  {
+   "surah": 17,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 22
+    },
+    {
+     "ruku": 3,
+     "startAyat": 23,
+     "endAyat": 30
+    },
+    {
+     "ruku": 4,
+     "startAyat": 31,
+     "endAyat": 40
+    },
+    {
+     "ruku": 5,
+     "startAyat": 41,
+     "endAyat": 52
+    },
+    {
+     "ruku": 6,
+     "startAyat": 53,
+     "endAyat": 60
+    },
+    {
+     "ruku": 7,
+     "startAyat": 61,
+     "endAyat": 70
+    },
+    {
+     "ruku": 8,
+     "startAyat": 71,
+     "endAyat": 77
+    },
+    {
+     "ruku": 9,
+     "startAyat": 78,
+     "endAyat": 84
+    },
+    {
+     "ruku": 10,
+     "startAyat": 85,
+     "endAyat": 93
+    },
+    {
+     "ruku": 11,
+     "startAyat": 94,
+     "endAyat": 100
+    },
+    {
+     "ruku": 12,
+     "startAyat": 101,
+     "endAyat": 111
+    }
+   ]
+  },
+  {
+   "surah": 18,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 12
+    },
+    {
+     "ruku": 2,
+     "startAyat": 13,
+     "endAyat": 17
+    },
+    {
+     "ruku": 3,
+     "startAyat": 18,
+     "endAyat": 22
+    },
+    {
+     "ruku": 4,
+     "startAyat": 23,
+     "endAyat": 31
+    },
+    {
+     "ruku": 5,
+     "startAyat": 32,
+     "endAyat": 44
+    },
+    {
+     "ruku": 6,
+     "startAyat": 45,
+     "endAyat": 49
+    },
+    {
+     "ruku": 7,
+     "startAyat": 50,
+     "endAyat": 53
+    },
+    {
+     "ruku": 8,
+     "startAyat": 54,
+     "endAyat": 59
+    },
+    {
+     "ruku": 9,
+     "startAyat": 60,
+     "endAyat": 70
+    },
+    {
+     "ruku": 10,
+     "startAyat": 71,
+     "endAyat": 82
+    },
+    {
+     "ruku": 11,
+     "startAyat": 83,
+     "endAyat": 101
+    },
+    {
+     "ruku": 12,
+     "startAyat": 102,
+     "endAyat": 110
+    }
+   ]
+  },
+  {
+   "surah": 19,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 15
+    },
+    {
+     "ruku": 2,
+     "startAyat": 16,
+     "endAyat": 40
+    },
+    {
+     "ruku": 3,
+     "startAyat": 41,
+     "endAyat": 50
+    },
+    {
+     "ruku": 4,
+     "startAyat": 51,
+     "endAyat": 65
+    },
+    {
+     "ruku": 5,
+     "startAyat": 66,
+     "endAyat": 82
+    },
+    {
+     "ruku": 6,
+     "startAyat": 83,
+     "endAyat": 98
+    }
+   ]
+  },
+  {
+   "surah": 20,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 24
+    },
+    {
+     "ruku": 2,
+     "startAyat": 25,
+     "endAyat": 54
+    },
+    {
+     "ruku": 3,
+     "startAyat": 55,
+     "endAyat": 76
+    },
+    {
+     "ruku": 4,
+     "startAyat": 77,
+     "endAyat": 89
+    },
+    {
+     "ruku": 5,
+     "startAyat": 90,
+     "endAyat": 104
+    },
+    {
+     "ruku": 6,
+     "startAyat": 105,
+     "endAyat": 115
+    },
+    {
+     "ruku": 7,
+     "startAyat": 116,
+     "endAyat": 128
+    },
+    {
+     "ruku": 8,
+     "startAyat": 129,
+     "endAyat": 135
+    }
+   ]
+  },
+  {
+   "surah": 21,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 29
+    },
+    {
+     "ruku": 3,
+     "startAyat": 30,
+     "endAyat": 41
+    },
+    {
+     "ruku": 4,
+     "startAyat": 42,
+     "endAyat": 50
+    },
+    {
+     "ruku": 5,
+     "startAyat": 51,
+     "endAyat": 75
+    },
+    {
+     "ruku": 6,
+     "startAyat": 76,
+     "endAyat": 93
+    },
+    {
+     "ruku": 7,
+     "startAyat": 94,
+     "endAyat": 112
+    }
+   ]
+  },
+  {
+   "surah": 22,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 22
+    },
+    {
+     "ruku": 3,
+     "startAyat": 23,
+     "endAyat": 25
+    },
+    {
+     "ruku": 4,
+     "startAyat": 26,
+     "endAyat": 33
+    },
+    {
+     "ruku": 5,
+     "startAyat": 34,
+     "endAyat": 38
+    },
+    {
+     "ruku": 6,
+     "startAyat": 39,
+     "endAyat": 48
+    },
+    {
+     "ruku": 7,
+     "startAyat": 49,
+     "endAyat": 57
+    },
+    {
+     "ruku": 8,
+     "startAyat": 58,
+     "endAyat": 64
+    },
+    {
+     "ruku": 9,
+     "startAyat": 65,
+     "endAyat": 72
+    },
+    {
+     "ruku": 10,
+     "startAyat": 73,
+     "endAyat": 78
+    }
+   ]
+  },
+  {
+   "surah": 23,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 22
+    },
+    {
+     "ruku": 2,
+     "startAyat": 23,
+     "endAyat": 32
+    },
+    {
+     "ruku": 3,
+     "startAyat": 33,
+     "endAyat": 50
+    },
+    {
+     "ruku": 4,
+     "startAyat": 51,
+     "endAyat": 77
+    },
+    {
+     "ruku": 5,
+     "startAyat": 78,
+     "endAyat": 92
+    },
+    {
+     "ruku": 6,
+     "startAyat": 93,
+     "endAyat": 118
+    }
+   ]
+  },
+  {
+   "surah": 24,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 20
+    },
+    {
+     "ruku": 3,
+     "startAyat": 21,
+     "endAyat": 26
+    },
+    {
+     "ruku": 4,
+     "startAyat": 27,
+     "endAyat": 34
+    },
+    {
+     "ruku": 5,
+     "startAyat": 35,
+     "endAyat": 40
+    },
+    {
+     "ruku": 6,
+     "startAyat": 41,
+     "endAyat": 50
+    },
+    {
+     "ruku": 7,
+     "startAyat": 51,
+     "endAyat": 57
+    },
+    {
+     "ruku": 8,
+     "startAyat": 58,
+     "endAyat": 61
+    },
+    {
+     "ruku": 9,
+     "startAyat": 62,
+     "endAyat": 64
+    }
+   ]
+  },
+  {
+   "surah": 25,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 9
+    },
+    {
+     "ruku": 2,
+     "startAyat": 10,
+     "endAyat": 20
+    },
+    {
+     "ruku": 3,
+     "startAyat": 21,
+     "endAyat": 34
+    },
+    {
+     "ruku": 4,
+     "startAyat": 35,
+     "endAyat": 44
+    },
+    {
+     "ruku": 5,
+     "startAyat": 45,
+     "endAyat": 60
+    },
+    {
+     "ruku": 6,
+     "startAyat": 61,
+     "endAyat": 77
+    }
+   ]
+  },
+  {
+   "surah": 26,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 9
+    },
+    {
+     "ruku": 2,
+     "startAyat": 10,
+     "endAyat": 33
+    },
+    {
+     "ruku": 3,
+     "startAyat": 34,
+     "endAyat": 52
+    },
+    {
+     "ruku": 4,
+     "startAyat": 53,
+     "endAyat": 69
+    },
+    {
+     "ruku": 5,
+     "startAyat": 70,
+     "endAyat": 104
+    },
+    {
+     "ruku": 6,
+     "startAyat": 105,
+     "endAyat": 122
+    },
+    {
+     "ruku": 7,
+     "startAyat": 123,
+     "endAyat": 140
+    },
+    {
+     "ruku": 8,
+     "startAyat": 141,
+     "endAyat": 159
+    },
+    {
+     "ruku": 9,
+     "startAyat": 160,
+     "endAyat": 175
+    },
+    {
+     "ruku": 10,
+     "startAyat": 176,
+     "endAyat": 191
+    },
+    {
+     "ruku": 11,
+     "startAyat": 192,
+     "endAyat": 227
+    }
+   ]
+  },
+  {
+   "surah": 27,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 14
+    },
+    {
+     "ruku": 2,
+     "startAyat": 15,
+     "endAyat": 31
+    },
+    {
+     "ruku": 3,
+     "startAyat": 32,
+     "endAyat": 44
+    },
+    {
+     "ruku": 4,
+     "startAyat": 45,
+     "endAyat": 58
+    },
+    {
+     "ruku": 5,
+     "startAyat": 59,
+     "endAyat": 66
+    },
+    {
+     "ruku": 6,
+     "startAyat": 67,
+     "endAyat": 82
+    },
+    {
+     "ruku": 7,
+     "startAyat": 83,
+     "endAyat": 93
+    }
+   ]
+  },
+  {
+   "surah": 28,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 13
+    },
+    {
+     "ruku": 2,
+     "startAyat": 14,
+     "endAyat": 21
+    },
+    {
+     "ruku": 3,
+     "startAyat": 22,
+     "endAyat": 28
+    },
+    {
+     "ruku": 4,
+     "startAyat": 29,
+     "endAyat": 42
+    },
+    {
+     "ruku": 5,
+     "startAyat": 43,
+     "endAyat": 50
+    },
+    {
+     "ruku": 6,
+     "startAyat": 51,
+     "endAyat": 60
+    },
+    {
+     "ruku": 7,
+     "startAyat": 61,
+     "endAyat": 75
+    },
+    {
+     "ruku": 8,
+     "startAyat": 76,
+     "endAyat": 88
+    }
+   ]
+  },
+  {
+   "surah": 29,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 13
+    },
+    {
+     "ruku": 2,
+     "startAyat": 14,
+     "endAyat": 22
+    },
+    {
+     "ruku": 3,
+     "startAyat": 23,
+     "endAyat": 30
+    },
+    {
+     "ruku": 4,
+     "startAyat": 31,
+     "endAyat": 44
+    },
+    {
+     "ruku": 5,
+     "startAyat": 45,
+     "endAyat": 51
+    },
+    {
+     "ruku": 6,
+     "startAyat": 52,
+     "endAyat": 63
+    },
+    {
+     "ruku": 7,
+     "startAyat": 64,
+     "endAyat": 69
+    }
+   ]
+  },
+  {
+   "surah": 30,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 19
+    },
+    {
+     "ruku": 3,
+     "startAyat": 20,
+     "endAyat": 27
+    },
+    {
+     "ruku": 4,
+     "startAyat": 28,
+     "endAyat": 40
+    },
+    {
+     "ruku": 5,
+     "startAyat": 41,
+     "endAyat": 53
+    },
+    {
+     "ruku": 6,
+     "startAyat": 54,
+     "endAyat": 60
+    }
+   ]
+  },
+  {
+   "surah": 31,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 11
+    },
+    {
+     "ruku": 2,
+     "startAyat": 12,
+     "endAyat": 19
+    },
+    {
+     "ruku": 3,
+     "startAyat": 20,
+     "endAyat": 34
+    }
+   ]
+  },
+  {
+   "surah": 32,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 11
+    },
+    {
+     "ruku": 2,
+     "startAyat": 12,
+     "endAyat": 22
+    },
+    {
+     "ruku": 3,
+     "startAyat": 23,
+     "endAyat": 30
+    }
+   ]
+  },
+  {
+   "surah": 33,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 8
+    },
+    {
+     "ruku": 2,
+     "startAyat": 9,
+     "endAyat": 20
+    },
+    {
+     "ruku": 3,
+     "startAyat": 21,
+     "endAyat": 27
+    },
+    {
+     "ruku": 4,
+     "startAyat": 28,
+     "endAyat": 34
+    },
+    {
+     "ruku": 5,
+     "startAyat": 35,
+     "endAyat": 40
+    },
+    {
+     "ruku": 6,
+     "startAyat": 41,
+     "endAyat": 52
+    },
+    {
+     "ruku": 7,
+     "startAyat": 53,
+     "endAyat": 58
+    },
+    {
+     "ruku": 8,
+     "startAyat": 59,
+     "endAyat": 68
+    },
+    {
+     "ruku": 9,
+     "startAyat": 69,
+     "endAyat": 73
+    }
+   ]
+  },
+  {
+   "surah": 34,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 9
+    },
+    {
+     "ruku": 2,
+     "startAyat": 10,
+     "endAyat": 21
+    },
+    {
+     "ruku": 3,
+     "startAyat": 22,
+     "endAyat": 30
+    },
+    {
+     "ruku": 4,
+     "startAyat": 31,
+     "endAyat": 36
+    },
+    {
+     "ruku": 5,
+     "startAyat": 37,
+     "endAyat": 45
+    },
+    {
+     "ruku": 6,
+     "startAyat": 46,
+     "endAyat": 54
+    }
+   ]
+  },
+  {
+   "surah": 35,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 7
+    },
+    {
+     "ruku": 2,
+     "startAyat": 8,
+     "endAyat": 14
+    },
+    {
+     "ruku": 3,
+     "startAyat": 15,
+     "endAyat": 26
+    },
+    {
+     "ruku": 4,
+     "startAyat": 27,
+     "endAyat": 37
+    },
+    {
+     "ruku": 5,
+     "startAyat": 38,
+     "endAyat": 45
+    }
+   ]
+  },
+  {
+   "surah": 36,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 12
+    },
+    {
+     "ruku": 2,
+     "startAyat": 13,
+     "endAyat": 32
+    },
+    {
+     "ruku": 3,
+     "startAyat": 33,
+     "endAyat": 50
+    },
+    {
+     "ruku": 4,
+     "startAyat": 51,
+     "endAyat": 67
+    },
+    {
+     "ruku": 5,
+     "startAyat": 68,
+     "endAyat": 83
+    }
+   ]
+  },
+  {
+   "surah": 37,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 21
+    },
+    {
+     "ruku": 2,
+     "startAyat": 22,
+     "endAyat": 74
+    },
+    {
+     "ruku": 3,
+     "startAyat": 75,
+     "endAyat": 113
+    },
+    {
+     "ruku": 4,
+     "startAyat": 114,
+     "endAyat": 138
+    },
+    {
+     "ruku": 5,
+     "startAyat": 139,
+     "endAyat": 182
+    }
+   ]
+  },
+  {
+   "surah": 38,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 14
+    },
+    {
+     "ruku": 2,
+     "startAyat": 15,
+     "endAyat": 26
+    },
+    {
+     "ruku": 3,
+     "startAyat": 27,
+     "endAyat": 40
+    },
+    {
+     "ruku": 4,
+     "startAyat": 41,
+     "endAyat": 64
+    },
+    {
+     "ruku": 5,
+     "startAyat": 65,
+     "endAyat": 88
+    }
+   ]
+  },
+  {
+   "surah": 39,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 9
+    },
+    {
+     "ruku": 2,
+     "startAyat": 10,
+     "endAyat": 21
+    },
+    {
+     "ruku": 3,
+     "startAyat": 22,
+     "endAyat": 31
+    },
+    {
+     "ruku": 4,
+     "startAyat": 32,
+     "endAyat": 41
+    },
+    {
+     "ruku": 5,
+     "startAyat": 42,
+     "endAyat": 52
+    },
+    {
+     "ruku": 6,
+     "startAyat": 53,
+     "endAyat": 63
+    },
+    {
+     "ruku": 7,
+     "startAyat": 64,
+     "endAyat": 70
+    },
+    {
+     "ruku": 8,
+     "startAyat": 71,
+     "endAyat": 75
+    }
+   ]
+  },
+  {
+   "surah": 40,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 9
+    },
+    {
+     "ruku": 2,
+     "startAyat": 10,
+     "endAyat": 20
+    },
+    {
+     "ruku": 3,
+     "startAyat": 21,
+     "endAyat": 27
+    },
+    {
+     "ruku": 4,
+     "startAyat": 28,
+     "endAyat": 37
+    },
+    {
+     "ruku": 5,
+     "startAyat": 38,
+     "endAyat": 50
+    },
+    {
+     "ruku": 6,
+     "startAyat": 51,
+     "endAyat": 60
+    },
+    {
+     "ruku": 7,
+     "startAyat": 61,
+     "endAyat": 68
+    },
+    {
+     "ruku": 8,
+     "startAyat": 69,
+     "endAyat": 78
+    },
+    {
+     "ruku": 9,
+     "startAyat": 79,
+     "endAyat": 85
+    }
+   ]
+  },
+  {
+   "surah": 41,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 8
+    },
+    {
+     "ruku": 2,
+     "startAyat": 9,
+     "endAyat": 18
+    },
+    {
+     "ruku": 3,
+     "startAyat": 19,
+     "endAyat": 25
+    },
+    {
+     "ruku": 4,
+     "startAyat": 26,
+     "endAyat": 32
+    },
+    {
+     "ruku": 5,
+     "startAyat": 33,
+     "endAyat": 44
+    },
+    {
+     "ruku": 6,
+     "startAyat": 45,
+     "endAyat": 54
+    }
+   ]
+  },
+  {
+   "surah": 42,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 9
+    },
+    {
+     "ruku": 2,
+     "startAyat": 10,
+     "endAyat": 19
+    },
+    {
+     "ruku": 3,
+     "startAyat": 20,
+     "endAyat": 29
+    },
+    {
+     "ruku": 4,
+     "startAyat": 30,
+     "endAyat": 43
+    },
+    {
+     "ruku": 5,
+     "startAyat": 44,
+     "endAyat": 53
+    }
+   ]
+  },
+  {
+   "surah": 43,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 15
+    },
+    {
+     "ruku": 2,
+     "startAyat": 16,
+     "endAyat": 25
+    },
+    {
+     "ruku": 3,
+     "startAyat": 26,
+     "endAyat": 35
+    },
+    {
+     "ruku": 4,
+     "startAyat": 36,
+     "endAyat": 45
+    },
+    {
+     "ruku": 5,
+     "startAyat": 46,
+     "endAyat": 56
+    },
+    {
+     "ruku": 6,
+     "startAyat": 57,
+     "endAyat": 67
+    },
+    {
+     "ruku": 7,
+     "startAyat": 68,
+     "endAyat": 89
+    }
+   ]
+  },
+  {
+   "surah": 44,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 29
+    },
+    {
+     "ruku": 2,
+     "startAyat": 30,
+     "endAyat": 42
+    },
+    {
+     "ruku": 3,
+     "startAyat": 43,
+     "endAyat": 59
+    }
+   ]
+  },
+  {
+   "surah": 45,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 11
+    },
+    {
+     "ruku": 2,
+     "startAyat": 12,
+     "endAyat": 21
+    },
+    {
+     "ruku": 3,
+     "startAyat": 22,
+     "endAyat": 26
+    },
+    {
+     "ruku": 4,
+     "startAyat": 27,
+     "endAyat": 37
+    }
+   ]
+  },
+  {
+   "surah": 46,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 20
+    },
+    {
+     "ruku": 3,
+     "startAyat": 21,
+     "endAyat": 26
+    },
+    {
+     "ruku": 4,
+     "startAyat": 27,
+     "endAyat": 35
+    }
+   ]
+  },
+  {
+   "surah": 47,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 11
+    },
+    {
+     "ruku": 2,
+     "startAyat": 12,
+     "endAyat": 19
+    },
+    {
+     "ruku": 3,
+     "startAyat": 20,
+     "endAyat": 28
+    },
+    {
+     "ruku": 4,
+     "startAyat": 29,
+     "endAyat": 38
+    }
+   ]
+  },
+  {
+   "surah": 48,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 17
+    },
+    {
+     "ruku": 3,
+     "startAyat": 18,
+     "endAyat": 26
+    },
+    {
+     "ruku": 4,
+     "startAyat": 27,
+     "endAyat": 29
+    }
+   ]
+  },
+  {
+   "surah": 49,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 18
+    }
+   ]
+  },
+  {
+   "surah": 50,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 15
+    },
+    {
+     "ruku": 2,
+     "startAyat": 16,
+     "endAyat": 29
+    },
+    {
+     "ruku": 3,
+     "startAyat": 30,
+     "endAyat": 45
+    }
+   ]
+  },
+  {
+   "surah": 51,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 23
+    },
+    {
+     "ruku": 2,
+     "startAyat": 24,
+     "endAyat": 46
+    },
+    {
+     "ruku": 3,
+     "startAyat": 47,
+     "endAyat": 60
+    }
+   ]
+  },
+  {
+   "surah": 52,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 28
+    },
+    {
+     "ruku": 2,
+     "startAyat": 29,
+     "endAyat": 49
+    }
+   ]
+  },
+  {
+   "surah": 53,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 25
+    },
+    {
+     "ruku": 2,
+     "startAyat": 26,
+     "endAyat": 32
+    },
+    {
+     "ruku": 3,
+     "startAyat": 33,
+     "endAyat": 62
+    }
+   ]
+  },
+  {
+   "surah": 54,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 22
+    },
+    {
+     "ruku": 2,
+     "startAyat": 23,
+     "endAyat": 40
+    },
+    {
+     "ruku": 3,
+     "startAyat": 41,
+     "endAyat": 55
+    }
+   ]
+  },
+  {
+   "surah": 55,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 25
+    },
+    {
+     "ruku": 2,
+     "startAyat": 26,
+     "endAyat": 45
+    },
+    {
+     "ruku": 3,
+     "startAyat": 46,
+     "endAyat": 78
+    }
+   ]
+  },
+  {
+   "surah": 56,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 38
+    },
+    {
+     "ruku": 2,
+     "startAyat": 39,
+     "endAyat": 74
+    },
+    {
+     "ruku": 3,
+     "startAyat": 75,
+     "endAyat": 96
+    }
+   ]
+  },
+  {
+   "surah": 57,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 19
+    },
+    {
+     "ruku": 3,
+     "startAyat": 20,
+     "endAyat": 25
+    },
+    {
+     "ruku": 4,
+     "startAyat": 26,
+     "endAyat": 29
+    }
+   ]
+  },
+  {
+   "surah": 58,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 6
+    },
+    {
+     "ruku": 2,
+     "startAyat": 7,
+     "endAyat": 13
+    },
+    {
+     "ruku": 3,
+     "startAyat": 14,
+     "endAyat": 22
+    }
+   ]
+  },
+  {
+   "surah": 59,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 17
+    },
+    {
+     "ruku": 3,
+     "startAyat": 18,
+     "endAyat": 24
+    }
+   ]
+  },
+  {
+   "surah": 60,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 6
+    },
+    {
+     "ruku": 2,
+     "startAyat": 7,
+     "endAyat": 13
+    }
+   ]
+  },
+  {
+   "surah": 61,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 9
+    },
+    {
+     "ruku": 2,
+     "startAyat": 10,
+     "endAyat": 14
+    }
+   ]
+  },
+  {
+   "surah": 62,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 8
+    },
+    {
+     "ruku": 2,
+     "startAyat": 9,
+     "endAyat": 11
+    }
+   ]
+  },
+  {
+   "surah": 63,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 8
+    },
+    {
+     "ruku": 2,
+     "startAyat": 9,
+     "endAyat": 11
+    }
+   ]
+  },
+  {
+   "surah": 64,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 10
+    },
+    {
+     "ruku": 2,
+     "startAyat": 11,
+     "endAyat": 18
+    }
+   ]
+  },
+  {
+   "surah": 65,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 7
+    },
+    {
+     "ruku": 2,
+     "startAyat": 8,
+     "endAyat": 12
+    }
+   ]
+  },
+  {
+   "surah": 66,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 7
+    },
+    {
+     "ruku": 2,
+     "startAyat": 8,
+     "endAyat": 12
+    }
+   ]
+  },
+  {
+   "surah": 67,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 14
+    },
+    {
+     "ruku": 2,
+     "startAyat": 15,
+     "endAyat": 30
+    }
+   ]
+  },
+  {
+   "surah": 68,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 33
+    },
+    {
+     "ruku": 2,
+     "startAyat": 34,
+     "endAyat": 52
+    }
+   ]
+  },
+  {
+   "surah": 69,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 37
+    },
+    {
+     "ruku": 2,
+     "startAyat": 38,
+     "endAyat": 52
+    }
+   ]
+  },
+  {
+   "surah": 70,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 35
+    },
+    {
+     "ruku": 2,
+     "startAyat": 36,
+     "endAyat": 44
+    }
+   ]
+  },
+  {
+   "surah": 71,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 20
+    },
+    {
+     "ruku": 2,
+     "startAyat": 21,
+     "endAyat": 28
+    }
+   ]
+  },
+  {
+   "surah": 72,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 19
+    },
+    {
+     "ruku": 2,
+     "startAyat": 20,
+     "endAyat": 28
+    }
+   ]
+  },
+  {
+   "surah": 73,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 19
+    },
+    {
+     "ruku": 2,
+     "startAyat": 20,
+     "endAyat": 20
+    }
+   ]
+  },
+  {
+   "surah": 74,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 31
+    },
+    {
+     "ruku": 2,
+     "startAyat": 32,
+     "endAyat": 56
+    }
+   ]
+  },
+  {
+   "surah": 75,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 30
+    },
+    {
+     "ruku": 2,
+     "startAyat": 31,
+     "endAyat": 40
+    }
+   ]
+  },
+  {
+   "surah": 76,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 22
+    },
+    {
+     "ruku": 2,
+     "startAyat": 23,
+     "endAyat": 31
+    }
+   ]
+  },
+  {
+   "surah": 77,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 40
+    },
+    {
+     "ruku": 2,
+     "startAyat": 41,
+     "endAyat": 50
+    }
+   ]
+  },
+  {
+   "surah": 78,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 30
+    },
+    {
+     "ruku": 2,
+     "startAyat": 31,
+     "endAyat": 40
+    }
+   ]
+  },
+  {
+   "surah": 79,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 26
+    },
+    {
+     "ruku": 2,
+     "startAyat": 27,
+     "endAyat": 46
+    }
+   ]
+  },
+  {
+   "surah": 80,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 42
+    }
+   ]
+  },
+  {
+   "surah": 81,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 29
+    }
+   ]
+  },
+  {
+   "surah": 82,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 19
+    }
+   ]
+  },
+  {
+   "surah": 83,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 36
+    }
+   ]
+  },
+  {
+   "surah": 84,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 25
+    }
+   ]
+  },
+  {
+   "surah": 85,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 22
+    }
+   ]
+  },
+  {
+   "surah": 86,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 17
+    }
+   ]
+  },
+  {
+   "surah": 87,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 19
+    }
+   ]
+  },
+  {
+   "surah": 88,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 26
+    }
+   ]
+  },
+  {
+   "surah": 89,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 30
+    }
+   ]
+  },
+  {
+   "surah": 90,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 20
+    }
+   ]
+  },
+  {
+   "surah": 91,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 15
+    }
+   ]
+  },
+  {
+   "surah": 92,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 21
+    }
+   ]
+  },
+  {
+   "surah": 93,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 11
+    }
+   ]
+  },
+  {
+   "surah": 94,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 8
+    }
+   ]
+  },
+  {
+   "surah": 95,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 8
+    }
+   ]
+  },
+  {
+   "surah": 96,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 19
+    }
+   ]
+  },
+  {
+   "surah": 97,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 5
+    }
+   ]
+  },
+  {
+   "surah": 98,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 8
+    }
+   ]
+  },
+  {
+   "surah": 99,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 8
+    }
+   ]
+  },
+  {
+   "surah": 100,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 11
+    }
+   ]
+  },
+  {
+   "surah": 101,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 11
+    }
+   ]
+  },
+  {
+   "surah": 102,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 8
+    }
+   ]
+  },
+  {
+   "surah": 103,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 3
+    }
+   ]
+  },
+  {
+   "surah": 104,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 9
+    }
+   ]
+  },
+  {
+   "surah": 105,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 5
+    }
+   ]
+  },
+  {
+   "surah": 106,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 4
+    }
+   ]
+  },
+  {
+   "surah": 107,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 7
+    }
+   ]
+  },
+  {
+   "surah": 108,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 3
+    }
+   ]
+  },
+  {
+   "surah": 109,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 6
+    }
+   ]
+  },
+  {
+   "surah": 110,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 3
+    }
+   ]
+  },
+  {
+   "surah": 111,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 5
+    }
+   ]
+  },
+  {
+   "surah": 112,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 4
+    }
+   ]
+  },
+  {
+   "surah": 113,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 5
+    }
+   ]
+  },
+  {
+   "surah": 114,
+   "rukus": [
+    {
+     "ruku": 1,
+     "startAyat": 1,
+     "endAyat": 6
+    }
+   ]
+  }
+ ]
+}

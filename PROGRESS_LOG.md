@@ -983,3 +983,49 @@ of the session, in this format:
   rwwad version is checkable via translations/list, zakaria/mokhtasar
   are unlisted keys so check manually.
 - Suggested commit message: `phase-17: read current ayat via QuranEnc`
+
+## Phase 18 — Arabic Ruku Reading + Daily Hadith (2026-12-27)
+- Built: Both remaining content threads, stacked on Phase 17:
+  1. Ruku boundaries sourced, not invented: Tanzil Quran metadata
+     (quran-data.xml v1.0, license cc-by declared in file header,
+     tanzil.net) defines 556 ruku starts. Generated
+     `data/ruku-boundaries.json` (per-surah ruku ayat ranges, with source
+     and license recorded in the file) after verifying every surah's
+     ayat/ruku counts match `data/quran-metadata.json` exactly and every
+     ayat belongs to exactly one ruku. `data/ruku-boundaries.ts` is the
+     typed loader. Note the 556 vs 558 convention difference: this app
+     has always used 556, and Tanzil matches it.
+  2. `app/read-ruku.tsx`: Arabic track reading screen — current ruku's
+     ayat in Arabic (RTL), optional Bangla translation toggle using the
+     Phase 17 QuranEnc cache and selected translation, ayat range header,
+     previous/next ruku browsing across surah boundaries (browsing never
+     changes progress), attribution for translation and for Tanzil
+     boundaries, offline/cache states, and "Mark ruku done → next"
+     advancing the Arabic track through the existing
+     domain/storage/history/streak path. Home Arabic card gains
+     "📖 Read current ruku".
+  3. Daily hadith: `domain/hadith-logic.ts` (pure date-seeded index,
+     response parsing/validation), `services/hadeethenc-service.ts`
+     (HadeethEnc Bangla, category 5 virtues/etiquette, deterministic
+     per-date selection, AsyncStorage cache per date, failure never
+     affects tracking), `components/DailyHadithCard.tsx` on Home with
+     hadeeth text, attribution, grade, ব্যাখ্যা explanation toggle, and
+     «উৎস: HadeethEnc.com» per IslamHouse attribution guidance.
+- Files: `data/ruku-boundaries.json` (new), `data/ruku-boundaries.ts`
+  (new), `app/read-ruku.tsx` (new), `types/hadith.ts` (new),
+  `domain/hadith-logic.ts` (new), `services/hadeethenc-service.ts` (new),
+  `components/DailyHadithCard.tsx` (new), `app/_layout.tsx`,
+  `app/index.tsx`, `components/ProgressCard.tsx`,
+  `__tests__/ruku-hadith.test.ts` (new), `README.md`, `PROGRESS_LOG.md`.
+- Decisions/deviations: Arabic text comes from the same QuranEnc surah
+  payload/cache as Phase 17 (no second content source, no content in
+  repo). Daily hadith selection is deterministic by date so all installs
+  see the same hadith that day and repeat opens hit cache, per
+  IslamHouse's cache-don't-repeat request.
+- Next phase should know: 47/47 Vitest tests pass, `npx tsc --noEmit`
+  clean, verified locally 2026-12-27. Stacked on Phase 17 branch; merge
+  Phase 17 first or merge this branch (contains Phase 17). Owner device
+  verification required: ruku ayat range matches the mushaf he uses,
+  translation toggle, mark-ruku-done streak/history, daily hadith loads
+  and caches (airplane-mode reopen), hadith changes next day.
+- Suggested commit message: `phase-18: arabic ruku reading and daily hadith`

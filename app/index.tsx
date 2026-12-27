@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native';
 import ProgressCard from '../components/ProgressCard';
+import DailyHadithCard from '../components/DailyHadithCard';
 import { getSurahByNumber } from '../data/quran-metadata';
 import type { ThemeColors } from '../theme/colors';
 import { useTheme } from '../theme/theme-context';
@@ -270,6 +271,8 @@ export default function HomeScreen() {
         disabled={isUpdatingArabic}
         onMarkDone={() => void handleMarkArabicDone()}
         onReset={() => confirmReset('arabic')}
+        onRead={() => router.push('/read-ruku')}
+        readLabel="📖 Read current ruku"
       />
 
       <ProgressCard
@@ -292,6 +295,8 @@ export default function HomeScreen() {
         onReset={() => confirmReset('bangla')}
         onRead={() => router.push('/read')}
       />
+
+      <DailyHadithCard />
 
       <View style={styles.navigationSection}>
         <Text style={styles.navigationTitle}>More</Text>
