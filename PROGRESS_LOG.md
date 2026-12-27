@@ -928,3 +928,142 @@ of the session, in this format:
   3. Home button busy state: split shared `isUpdating` into independent `isUpdatingArabic` and `isUpdatingBangla` in `app/index.tsx` so tapping one track's button does not blink/disable the other, and re-read `getReadingDays()` before recording the day.
 - Files: `package.json`, `package-lock.json`, `services/backup-service.ts`, `app/index.tsx`, `.eas/workflows/build-apk.yaml`, `.github/workflows/ci.yml`, `PROGRESS_LOG.md`.
 - Verified: `npm test` (33/33 passed), `npx tsc --noEmit` (clean), and owner device verification passed before merging to `master`.
+
+## Phase 17 — Read Current Ayat via QuranEnc (2026-12-27)
+- Built: First content phase, following IslamHouse/QuranEnc written
+  permission (Abdullah Radman email 2026-12-26: offline caching allowed,
+  attribution with version where text is shown, no rate limit/key, content
+  files must not be committed to this public repo, that email is the
+  Google Play written permission):
+  1. `types/translation.ts`: registry of three Bengali translations —
+     bengali_zakaria (default, v1.1.1), bengali_rwwad (Rowwad, v1.1.4),
+     bengali_mokhtasar (Al-Mukhtasar tafsir, v1.0.0) — each with the
+     attribution line in the format IslamHouse specified.
+  2. `domain/translation-logic.ts` (pure): HTML markup stripping for
+     display (words unaltered), ayat normalization including the known
+     bengali_zakaria v1.1.1 Surah Al-Kahf 18:32 bug (translation sits in
+     footnotes; moved verbatim as IslamHouse permitted), strict surah
+     response validation (exact ayat count/order/surah against metadata)
+     and cached-content validation (stale-version cache rejected).
+  3. `services/quranenc-service.ts`: cache-first surah fetch from
+     quranenc.com API, cached as files under documentDirectory
+     (quranenc/<key>/<surah>.json) because Zakaria Surah 2 is ~2.75 MB
+     raw, too large for comfortable AsyncStorage use. Fetch/parse failure
+     never touches progress data. Translation preference persisted in
+     AsyncStorage and included as an optional backup field (old backups
+     without it still restore).
+  4. `app/read.tsx`: reading screen for the Bangla track's current ayat —
+     Arabic text (RTL), translation, টীকা footnote toggle, attribution
+     line, offline/cache state, previous/next browsing across surah
+     boundaries (browsing never changes progress), translation picker,
+     and "Mark ayat done → next" which advances the Bangla track through
+     the existing domain/storage/history/streak path. Offline with no
+     cache shows a clear connect-once state with retry.
+  5. Home Bangla card gains "📖 Read current ayat"; Settings gains a
+     Bangla Translation picker section.
+- Files: `types/translation.ts` (new), `domain/translation-logic.ts`
+  (new), `services/quranenc-service.ts` (new), `app/read.tsx` (new),
+  `app/_layout.tsx`, `app/index.tsx`, `app/settings.tsx`,
+  `components/ProgressCard.tsx`, `types/backup.ts`,
+  `domain/data-validation.ts`, `services/backup-service.ts`,
+  `__tests__/translation-logic.test.ts` (new), `README.md`,
+  `PROGRESS_LOG.md`.
+- Decisions/deviations: Zakaria default per owner choice, picker-ready
+  architecture. Arabic-track reading is NOT in this phase: IslamHouse has
+  no ruku-boundary data, and boundaries must not be invented. Footnotes
+  are cached with the surah and shown behind a toggle. No new
+  dependencies; raw fetch instead of the official SDK.
+- Next phase should know: 41/41 Vitest tests pass, `npx tsc --noEmit`
+  clean, verified locally 2026-12-27. Owner device verification required
+  before merging to master: first-open download of current surah,
+  airplane-mode re-open from cache, translation switching (each key
+  downloads its own cache), 18:32 display if reachable, mark-done
+  advancing streak/history, attribution visible. Before each app
+  release, check for newer translation versions (IslamHouse condition);
+  rwwad version is checkable via translations/list, zakaria/mokhtasar
+  are unlisted keys so check manually.
+- Suggested commit message: `phase-17: read current ayat via QuranEnc`
+
+## Phase 18 — Arabic Ruku Reading + Daily Hadith (2026-12-27)
+- Built: Both remaining content threads, stacked on Phase 17:
+  1. Ruku boundaries sourced, not invented: Tanzil Quran metadata
+     (quran-data.xml v1.0, license cc-by declared in file header,
+     tanzil.net) defines 556 ruku starts. Generated
+     `data/ruku-boundaries.json` (per-surah ruku ayat ranges, with source
+     and license recorded in the file) after verifying every surah's
+     ayat/ruku counts match `data/quran-metadata.json` exactly and every
+     ayat belongs to exactly one ruku. `data/ruku-boundaries.ts` is the
+     typed loader. Note the 556 vs 558 convention difference: this app
+     has always used 556, and Tanzil matches it.
+  2. `app/read-ruku.tsx`: Arabic track reading screen — current ruku's
+     ayat in Arabic (RTL), optional Bangla translation toggle using the
+     Phase 17 QuranEnc cache and selected translation, ayat range header,
+     previous/next ruku browsing across surah boundaries (browsing never
+     changes progress), attribution for translation and for Tanzil
+     boundaries, offline/cache states, and "Mark ruku done → next"
+     advancing the Arabic track through the existing
+     domain/storage/history/streak path. Home Arabic card gains
+     "📖 Read current ruku".
+  3. Daily hadith: `domain/hadith-logic.ts` (pure date-seeded index,
+     response parsing/validation), `services/hadeethenc-service.ts`
+     (HadeethEnc Bangla, category 5 virtues/etiquette, deterministic
+     per-date selection, AsyncStorage cache per date, failure never
+     affects tracking), `components/DailyHadithCard.tsx` on Home with
+     hadeeth text, attribution, grade, ব্যাখ্যা explanation toggle, and
+     «উৎস: HadeethEnc.com» per IslamHouse attribution guidance.
+- Files: `data/ruku-boundaries.json` (new), `data/ruku-boundaries.ts`
+  (new), `app/read-ruku.tsx` (new), `types/hadith.ts` (new),
+  `domain/hadith-logic.ts` (new), `services/hadeethenc-service.ts` (new),
+  `components/DailyHadithCard.tsx` (new), `app/_layout.tsx`,
+  `app/index.tsx`, `components/ProgressCard.tsx`,
+  `__tests__/ruku-hadith.test.ts` (new), `README.md`, `PROGRESS_LOG.md`.
+- Decisions/deviations: Arabic text comes from the same QuranEnc surah
+  payload/cache as Phase 17 (no second content source, no content in
+  repo). Daily hadith selection is deterministic by date so all installs
+  see the same hadith that day and repeat opens hit cache, per
+  IslamHouse's cache-don't-repeat request.
+- Next phase should know: 47/47 Vitest tests pass, `npx tsc --noEmit`
+  clean, verified locally 2026-12-27. Stacked on Phase 17 branch; merge
+  Phase 17 first or merge this branch (contains Phase 17). Owner device
+  verification required: ruku ayat range matches the mushaf he uses,
+  translation toggle, mark-ruku-done streak/history, daily hadith loads
+  and caches (airplane-mode reopen), hadith changes next day.
+- Suggested commit message: `phase-18: arabic ruku reading and daily hadith`
+
+## Phase 19 — Production UI Redesign (2026-12-27)
+- Built: Visual/UX layer upgrade to production standard; zero logic,
+  storage, or navigation behavior changes (domain/services/types/data
+  untouched):
+  1. Design system: `theme/colors.ts` extended with emerald/gold token
+     set — light warm ivory `#FAF7F0`, deep emerald `#0B6B4F`, gold
+     `#C9A227`; dark green-charcoal `#0D1411` with brightened emerald.
+     Measured contrast all WCAG AA (light body 14.7:1, secondary 6.15:1,
+     white-on-primary 6.5:1; dark body 14.5:1, secondary 9.27:1).
+  2. Typography: Amiri for Arabic, Hind Siliguri for Bangla/UI
+     (@expo-google-fonts, expo-font), loaded in `_layout.tsx` with splash
+     held and a 3s timeout fallback so the app never hangs on fonts.
+  3. Icons: @expo/vector-icons (Ionicons) replace all emoji/glyph
+     buttons; pressed-state feedback; 44dp+ touch targets; accessibility
+     roles/labels on icon controls.
+  4. Shared primitives in `components/ui.tsx`: Card, SectionHeader,
+     PrimaryButton, Chip, ProgressBar, OrnamentDivider.
+  5. Home: Bangla greeting + date header, emerald streak hero with flame
+     icon and today Arabic/Bangla status pills, redesigned track cards
+     (gold accent, Amiri surah name, gold/emerald progress bars, icon
+     actions, restyled stepper), ornamented hadith card, icon navigation
+     tiles. Read/read-ruku: ornament divider, Amiri Arabic at larger
+     size/line-height, gold-accented ayat card, icon nav. Settings,
+     History, Update screens, SurahSearchModal restyled consistently
+     with icon section headers and empty states.
+  6. Branding colors in app.json (adaptive icon, splash, notification)
+     switched from blue `#208AEF` to emerald `#0B6B4F`.
+- Dependencies added: @expo/vector-icons, expo-font,
+  @expo-google-fonts/amiri, @expo-google-fonts/hind-siliguri.
+  Reanimated/worklets pins untouched.
+- Next phase should know: 47/47 Vitest tests pass, `npx tsc --noEmit`
+  clean, `expo export --platform android` and `--platform web` bundle
+  successfully, verified locally 2026-12-27. Owner device verification
+  required before merging: font rendering (Amiri/Hind Siliguri) on the
+  Infinix, splash behavior, both themes, 320–430dp layouts, touch feel.
+  Stacked on Phase 18 branch.
+- Suggested commit message: `phase-19: production UI redesign`

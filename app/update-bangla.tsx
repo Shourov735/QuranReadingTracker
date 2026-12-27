@@ -12,6 +12,9 @@ import {
 } from 'react-native';
 import SurahSearchModal from '../components/SurahSearchModal';
 import { getSurahByNumber } from '../data/quran-metadata';
+import { Ionicons } from '@expo/vector-icons';
+import { PrimaryButton } from '../components/ui';
+import { fonts } from '../theme/fonts';
 import type { ThemeColors } from '../theme/colors';
 import { useTheme } from '../theme/theme-context';
 import {
@@ -126,14 +129,17 @@ export default function UpdateBanglaScreen() {
       <View style={styles.field}>
         <Text style={styles.label}>Surah</Text>
         <Pressable
-          style={styles.surahSelectorButton}
+          style={({ pressed }) => [styles.surahSelectorButton, pressed && styles.pressed]}
           onPress={() => setModalVisible(true)}
+          accessibilityRole="button"
+          accessibilityLabel="Select surah"
         >
           <View style={styles.surahInfo}>
             <Text style={styles.surahNumberText}>{selectedSurah.number}.</Text>
             <Text style={styles.surahNameText}>{selectedSurah.nameTransliteration}</Text>
           </View>
           <Text style={styles.surahArabicText}>{selectedSurah.nameArabic}</Text>
+          <Ionicons name="chevron-down" size={20} color={colors.textSecondary} />
         </Pressable>
       </View>
 
@@ -145,7 +151,7 @@ export default function UpdateBanglaScreen() {
             onPress={() => setAyat((prev) => Math.max(1, prev - 1))}
             disabled={ayat <= 1}
           >
-            <Text style={styles.stepButtonText}>-</Text>
+            <Ionicons name="remove" size={22} color={colors.textPrimary} />
           </Pressable>
 
           <TextInput
@@ -154,7 +160,7 @@ export default function UpdateBanglaScreen() {
             onChangeText={handleAyatTextChange}
             keyboardType="number-pad"
             maxLength={3}
-            textAlign="center"
+      textAlign="center"
           />
 
           <Pressable
@@ -162,18 +168,17 @@ export default function UpdateBanglaScreen() {
             onPress={() => setAyat((prev) => Math.min(totalAyat, prev + 1))}
             disabled={ayat >= totalAyat}
           >
-            <Text style={styles.stepButtonText}>+</Text>
+            <Ionicons name="add" size={22} color={colors.textPrimary} />
           </Pressable>
         </View>
       </View>
 
-      <Pressable
-        style={[styles.saveButton, saving && styles.saveButtonDisabled]}
+      <PrimaryButton
+        label={saving ? 'Saving…' : 'Save progress'}
+        icon="checkmark-circle-outline"
         onPress={() => void handleSave()}
         disabled={saving}
-      >
-        <Text style={styles.saveButtonLabel}>{saving ? 'Saving...' : 'Save'}</Text>
-      </Pressable>
+      />
 
       <SurahSearchModal
         visible={modalVisible}
@@ -187,6 +192,10 @@ export default function UpdateBanglaScreen() {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
+    pressed: {
+      opacity: 0.82,
+      transform: [{ scale: 0.99 }],
+    },
     screen: {
       flex: 1,
       backgroundColor: colors.background,
@@ -204,15 +213,15 @@ function createStyles(colors: ThemeColors) {
       gap: 8,
     },
     label: {
+      fontFamily: fonts.uiBold,
       fontSize: 13,
-      fontWeight: '700',
       color: colors.textSecondary,
       textTransform: 'uppercase',
       letterSpacing: 0.5,
     },
     surahSelectorButton: {
       backgroundColor: colors.surface,
-      borderRadius: 12,
+      borderRadius: 20,
       borderWidth: 1,
       borderColor: colors.border,
       paddingHorizontal: 16,
@@ -227,18 +236,18 @@ function createStyles(colors: ThemeColors) {
       gap: 6,
     },
     surahNumberText: {
+      fontFamily: fonts.uiBold,
       fontSize: 16,
-      fontWeight: '700',
       color: colors.textPrimary,
     },
     surahNameText: {
+      fontFamily: fonts.uiSemiBold,
       fontSize: 16,
-      fontWeight: '600',
       color: colors.textPrimary,
     },
     surahArabicText: {
+      fontFamily: fonts.arabicBold,
       fontSize: 18,
-      fontWeight: '600',
       color: colors.textPrimary,
     },
     numericContainer: {
@@ -249,7 +258,7 @@ function createStyles(colors: ThemeColors) {
     stepButton: {
       width: 48,
       height: 48,
-      borderRadius: 12,
+      borderRadius: 20,
       backgroundColor: colors.surface,
       borderWidth: 1,
       borderColor: colors.border,
@@ -260,8 +269,8 @@ function createStyles(colors: ThemeColors) {
       opacity: 0.4,
     },
     stepButtonText: {
+      fontFamily: fonts.uiBold,
       fontSize: 22,
-      fontWeight: '700',
       color: colors.textPrimary,
     },
     numericInput: {
@@ -270,14 +279,14 @@ function createStyles(colors: ThemeColors) {
       backgroundColor: colors.surface,
       borderWidth: 1,
       borderColor: colors.border,
-      borderRadius: 12,
+      borderRadius: 20,
       color: colors.textPrimary,
+      fontFamily: fonts.uiBold,
       fontSize: 20,
-      fontWeight: '700',
     },
     saveButton: {
       backgroundColor: colors.accent,
-      borderRadius: 12,
+      borderRadius: 20,
       paddingVertical: 14,
       alignItems: 'center',
       marginTop: 8,
@@ -287,8 +296,8 @@ function createStyles(colors: ThemeColors) {
     },
     saveButtonLabel: {
       color: colors.accentText,
+      fontFamily: fonts.uiBold,
       fontSize: 16,
-      fontWeight: '700',
     },
   });
 }

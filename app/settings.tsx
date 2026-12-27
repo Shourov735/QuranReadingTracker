@@ -42,6 +42,14 @@ import {
 } from '../services/backup-service';
 import { appendHistoryEntry, clearAllHistory } from '../services/history-storage';
 import { createHistoryEntry } from '../types/history';
+import {
+  getTranslationPreference,
+  setTranslationPreference,
+} from '../services/quranenc-service';
+import type { TranslationKey } from '../types/translation';
+import { TRANSLATIONS } from '../types/translation';
+import { fonts } from '../theme/fonts';
+import { SectionHeader } from '../components/ui';
 import type { ThemeColors, ThemePreference } from '../theme/colors';
 import { useTheme } from '../theme/theme-context';
 import type { ArabicProgress, BanglaProgress } from '../types/progress';
@@ -65,34 +73,39 @@ export default function SettingsScreen() {
   const [backupBusy, setBackupBusy] = useState(false);
   const [permissionGranted, setPermissionGranted] = useState(false);
   const [testNotificationBusy, setTestNotificationBusy] = useState(false);
+  const [translationKey, setTranslationKey] = useState<TranslationKey>('bengali_zakaria');
 
   const loadData = useCallback(async () => {
-    const [arabic, bangla, settings, granted] = await Promise.all([
+    const [arabic, bangla, settings, granted, storedTranslation] = await Promise.all([
       getArabicProgress(),
       getBanglaProgress(),
       getReminderSettings(),
       checkNotificationPermissions(),
+      getTranslationPreference(),
     ]);
     setArabicProgress(arabic);
     setBanglaProgress(bangla);
     setReminderSettingsState(settings);
     setPermissionGranted(granted);
+    setTranslationKey(storedTranslation);
   }, []);
 
   useEffect(() => {
     let active = true;
     (async () => {
-      const [arabic, bangla, settings, granted] = await Promise.all([
+      const [arabic, bangla, settings, granted, storedTranslation] = await Promise.all([
         getArabicProgress(),
         getBanglaProgress(),
         getReminderSettings(),
         checkNotificationPermissions(),
+        getTranslationPreference(),
       ]);
       if (active) {
         setArabicProgress(arabic);
         setBanglaProgress(bangla);
         setReminderSettingsState(settings);
         setPermissionGranted(granted);
+        setTranslationKey(storedTranslation);
       }
     })();
     return () => {
@@ -329,12 +342,16 @@ export default function SettingsScreen() {
               if (result.success && result.data) {
                 await loadData();
                 await setPreference(result.data.themePreference);
+                if (result.data.translationPreference) {
+                  await setTranslationPreference(result.data.translationPreference);
+                  setTranslationKey(result.data.translationPreference);
+                }
                 Alert.alert('Restored', 'Backup restored successfully.');
               } else {
                 Alert.alert('Restore failed', result.error || 'Failed to restore backup.');
               }
             },
-          },
+    },
         ],
       );
     },
@@ -379,7 +396,7 @@ export default function SettingsScreen() {
             } catch {
               Alert.alert('Error', 'Failed to clear reading history.');
             }
-          },
+    },
         },
       ],
     );
@@ -407,7 +424,7 @@ export default function SettingsScreen() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Daily Reminder</Text>
+        <SectionHeader icon="notifications-outline" title="Daily Reminder" />
         <View style={styles.card}>
           <View style={styles.switchRow}>
             <View style={styles.switchInfo}>
@@ -475,7 +492,7 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Appearance</Text>
+        <SectionHeader icon="color-palette-outline" title="Appearance" />
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Theme</Text>
           <Text style={styles.cardBody}>
@@ -503,7 +520,41 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Backup & Restore</Text>
+        <SectionHeader icon="language-outline" title="Bangla Translation" />
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Translation for Read Ayat</Text>
+          <Text style={styles.cardBody}>
+            Used when reading ayat in the app. Content is downloaded from QuranEnc.com
+            once per surah and saved on this device for offline reading.
+          </Text>
+          <View style={styles.themeOptionsRow}>
+            {TRANSLATIONS.map((translation) => {
+              const selected = translationKey === translation.key;
+              return (
+                <Pressable
+                  key={translation.key}
+                  style={[styles.themeOption, selected && styles.themeOptionSelected]}
+                  onPress={() => {
+                    setTranslationKey(translation.key);
+                    void setTranslationPreference(translation.key);
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Translation: ${translation.label}`}
+                >
+                  <Text
+                    style={[styles.themeOptionLabel, selected && styles.themeOptionLabelSelected]}
+                  >
+                    {translation.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <SectionHeader icon="cloud-upload-outline" title="Backup & Restore" />
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Data Portability</Text>
           <Text style={styles.cardBody}>
@@ -547,7 +598,7 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Reading History</Text>
+        <SectionHeader icon="time-outline" title="Reading History" />
         <View style={styles.card}>
           <Text style={styles.cardTitle}>History Records</Text>
           <Text style={styles.cardBody}>
@@ -560,7 +611,7 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Reset Progress</Text>
+        <SectionHeader icon="refresh-outline" title="Reset Progress" />
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Arabic Reading</Text>
           <Text style={styles.cardBody}>
@@ -582,7 +633,7 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>About</Text>
+        <SectionHeader icon="information-circle-outline" title="About" />
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Quran Reading Tracker</Text>
           <Text style={styles.cardBody}>
@@ -616,26 +667,32 @@ function createStyles(colors: ThemeColors) {
       gap: 8,
     },
     sectionTitle: {
+      fontFamily: fonts.uiBold,
       fontSize: 13,
-      fontWeight: '700',
       color: colors.textSecondary,
       textTransform: 'uppercase',
       letterSpacing: 0.5,
     },
     card: {
       backgroundColor: colors.surface,
-      borderRadius: 12,
+      shadowColor: colors.shadow,
+      shadowOffset: { width: 0, height: 3 },
+      shadowOpacity: 0.08,
+      shadowRadius: 10,
+      elevation: 2,
+      borderRadius: 20,
       borderWidth: 1,
       borderColor: colors.border,
       padding: 16,
       gap: 12,
     },
     cardTitle: {
+      fontFamily: fonts.uiBold,
       fontSize: 16,
-      fontWeight: '700',
       color: colors.textPrimary,
     },
     cardBody: {
+      fontFamily: fonts.ui,
       fontSize: 14,
       color: colors.textSecondary,
       lineHeight: 20,
@@ -657,18 +714,19 @@ function createStyles(colors: ThemeColors) {
     },
     timePickerButton: {
       backgroundColor: colors.background,
-      borderRadius: 10,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: colors.border,
       padding: 14,
       alignItems: 'center',
     },
     reminderTime: {
+      fontFamily: fonts.uiBold,
       fontSize: 32,
-      fontWeight: '800',
       color: colors.accent,
     },
     changeTimeHint: {
+      fontFamily: fonts.ui,
       fontSize: 12,
       color: colors.textSecondary,
       marginTop: 2,
@@ -680,13 +738,13 @@ function createStyles(colors: ThemeColors) {
       paddingVertical: 6,
     },
     permissionGrantedText: {
+      fontFamily: fonts.uiSemiBold,
       fontSize: 13,
-      fontWeight: '600',
       color: '#10B981',
     },
     permissionWarningText: {
+      fontFamily: fonts.uiSemiBold,
       fontSize: 13,
-      fontWeight: '600',
       color: '#F59E0B',
     },
     grantPermissionButton: {
@@ -697,20 +755,20 @@ function createStyles(colors: ThemeColors) {
     },
     grantPermissionButtonText: {
       color: colors.accentText,
+      fontFamily: fonts.uiBold,
       fontSize: 13,
-      fontWeight: '700',
     },
     testNotificationButton: {
       backgroundColor: colors.accent,
-      borderRadius: 8,
+      borderRadius: 14,
       paddingVertical: 12,
       alignItems: 'center',
       marginTop: 4,
     },
     testNotificationButtonText: {
       color: colors.accentText,
+      fontFamily: fonts.uiBold,
       fontSize: 14,
-      fontWeight: '700',
     },
     themeOptionsRow: {
       flexDirection: 'row',
@@ -721,7 +779,7 @@ function createStyles(colors: ThemeColors) {
       flex: 1,
       borderWidth: 1,
       borderColor: colors.border,
-      borderRadius: 8,
+      borderRadius: 14,
       paddingVertical: 10,
       alignItems: 'center',
     },
@@ -730,8 +788,8 @@ function createStyles(colors: ThemeColors) {
       borderColor: colors.accent,
     },
     themeOptionLabel: {
+      fontFamily: fonts.uiSemiBold,
       fontSize: 15,
-      fontWeight: '600',
       color: colors.textPrimary,
     },
     themeOptionLabelSelected: {
@@ -744,28 +802,28 @@ function createStyles(colors: ThemeColors) {
     backupButton: {
       flex: 1,
       backgroundColor: colors.accent,
-      borderRadius: 8,
+      borderRadius: 14,
       paddingVertical: 12,
       alignItems: 'center',
     },
     backupButtonText: {
       color: colors.accentText,
+      fontFamily: fonts.uiBold,
       fontSize: 14,
-      fontWeight: '700',
     },
     backupButtonSecondary: {
       flex: 1,
       backgroundColor: colors.background,
       borderWidth: 1,
       borderColor: colors.border,
-      borderRadius: 8,
+      borderRadius: 14,
       paddingVertical: 12,
       alignItems: 'center',
     },
     backupButtonTextSecondary: {
       color: colors.textPrimary,
+      fontFamily: fonts.uiBold,
       fontSize: 14,
-      fontWeight: '700',
     },
     buttonDisabled: {
       opacity: 0.5,
@@ -775,39 +833,39 @@ function createStyles(colors: ThemeColors) {
       borderWidth: 1,
       borderColor: colors.border,
       backgroundColor: colors.background,
-      borderRadius: 8,
+      borderRadius: 14,
       paddingVertical: 12,
       alignItems: 'center',
     },
     clearHistoryButtonLabel: {
       color: colors.textPrimary,
+      fontFamily: fonts.uiSemiBold,
       fontSize: 14,
-      fontWeight: '600',
     },
     resetButton: {
       marginTop: 4,
       borderWidth: 1,
       borderColor: colors.destructive,
-      borderRadius: 8,
+      borderRadius: 14,
       paddingVertical: 12,
       alignItems: 'center',
     },
     resetButtonLabel: {
       color: colors.destructiveText,
+      fontFamily: fonts.uiSemiBold,
       fontSize: 15,
-      fontWeight: '600',
     },
     linkButton: {
       marginTop: 4,
       backgroundColor: colors.accent,
-      borderRadius: 8,
+      borderRadius: 14,
       paddingVertical: 12,
       alignItems: 'center',
     },
     linkButtonLabel: {
       color: colors.accentText,
+      fontFamily: fonts.uiSemiBold,
       fontSize: 15,
-      fontWeight: '600',
     },
   });
 }

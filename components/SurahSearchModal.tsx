@@ -10,6 +10,8 @@ import {
   View,
 } from 'react-native';
 import { getAllSurahs } from '../data/quran-metadata';
+import { Ionicons } from '@expo/vector-icons';
+import { fonts } from '../theme/fonts';
 import type { ThemeColors } from '../theme/colors';
 import { useTheme } from '../theme/theme-context';
 import type { SurahMeta } from '../types/surah';
@@ -68,12 +70,13 @@ export default function SurahSearchModal({
         <View style={styles.container}>
           <View style={styles.header}>
             <Text style={styles.headerTitle}>Select Surah</Text>
-            <Pressable onPress={handleClose} style={styles.closeButton}>
+            <Pressable onPress={handleClose} style={styles.closeButton} accessibilityRole="button" accessibilityLabel="Close surah selector">
               <Text style={styles.closeButtonText}>Done</Text>
             </Pressable>
           </View>
 
           <View style={styles.searchContainer}>
+            <Ionicons name="search-outline" size={20} color={colors.textSecondary} />
             <TextInput
               style={styles.searchInput}
               placeholder="Search by name or number..."
@@ -93,8 +96,15 @@ export default function SurahSearchModal({
               const isSelected = item.number === selectedSurahNumber;
               return (
                 <Pressable
-                  style={[styles.itemRow, isSelected && styles.itemRowSelected]}
+                  style={({ pressed }) => [
+                    styles.itemRow,
+                    isSelected && styles.itemRowSelected,
+                    pressed && styles.pressed,
+                  ]}
                   onPress={() => handleSelect(item.number)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Surah ${item.number}, ${item.nameTransliteration}`}
+                  accessibilityState={{ selected: isSelected }}
                 >
                   <View style={styles.numberBadge}>
                     <Text style={styles.numberText}>{item.number}</Text>
@@ -115,6 +125,7 @@ export default function SurahSearchModal({
             }}
             ListEmptyComponent={
               <View style={styles.emptyContainer}>
+                <Ionicons name="search-outline" size={32} color={colors.textSecondary} />
                 <Text style={styles.emptyText}>No surah found matching "{query}"</Text>
               </View>
             }
@@ -146,8 +157,8 @@ function createStyles(colors: ThemeColors) {
       backgroundColor: colors.surface,
     },
     headerTitle: {
+      fontFamily: fonts.uiBold,
       fontSize: 18,
-      fontWeight: '700',
       color: colors.textPrimary,
     },
     closeButton: {
@@ -155,12 +166,15 @@ function createStyles(colors: ThemeColors) {
       paddingHorizontal: 10,
     },
     closeButtonText: {
+      fontFamily: fonts.uiSemiBold,
       fontSize: 16,
-      fontWeight: '600',
       color: colors.accent,
     },
     searchContainer: {
-      padding: 12,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      padding: 14,
       backgroundColor: colors.surface,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
@@ -168,9 +182,10 @@ function createStyles(colors: ThemeColors) {
     searchInput: {
       backgroundColor: colors.background,
       color: colors.textPrimary,
-      borderRadius: 10,
+      borderRadius: 16,
       paddingHorizontal: 12,
       paddingVertical: 10,
+      fontFamily: fonts.ui,
       fontSize: 16,
       borderWidth: 1,
       borderColor: colors.border,
@@ -178,6 +193,7 @@ function createStyles(colors: ThemeColors) {
     itemRow: {
       flexDirection: 'row',
       alignItems: 'center',
+      minHeight: 64,
       paddingVertical: 12,
       paddingHorizontal: 16,
       borderBottomWidth: 1,
@@ -191,7 +207,7 @@ function createStyles(colors: ThemeColors) {
       width: 34,
       height: 34,
       borderRadius: 17,
-      backgroundColor: colors.background,
+      backgroundColor: colors.primarySoft,
       alignItems: 'center',
       justifyContent: 'center',
       marginRight: 12,
@@ -199,37 +215,42 @@ function createStyles(colors: ThemeColors) {
       borderColor: colors.border,
     },
     numberText: {
+      fontFamily: fonts.uiBold,
       fontSize: 14,
-      fontWeight: '700',
       color: colors.textPrimary,
     },
     nameContainer: {
       flex: 1,
     },
     transliterationText: {
+      fontFamily: fonts.uiSemiBold,
       fontSize: 16,
-      fontWeight: '600',
       color: colors.textPrimary,
     },
     selectedText: {
       color: colors.accent,
     },
     detailText: {
+      fontFamily: fonts.ui,
       fontSize: 13,
       color: colors.textSecondary,
       marginTop: 2,
     },
     arabicText: {
-      fontSize: 20,
-      fontWeight: '600',
+      fontFamily: fonts.arabicBold,
+      fontSize: 24,
       color: colors.textPrimary,
       marginLeft: 12,
+    },
+    pressed: {
+      opacity: 0.82,
     },
     emptyContainer: {
       padding: 32,
       alignItems: 'center',
     },
     emptyText: {
+      fontFamily: fonts.ui,
       fontSize: 15,
       color: colors.textSecondary,
     },

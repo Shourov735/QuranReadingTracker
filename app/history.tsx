@@ -28,6 +28,8 @@ import {
   setArabicProgress as persistArabicProgress,
   setBanglaProgress as persistBanglaProgress,
 } from '../services/progress-storage';
+import { Ionicons } from '@expo/vector-icons';
+import { fonts } from '../theme/fonts';
 import type { ThemeColors } from '../theme/colors';
 import { useTheme } from '../theme/theme-context';
 import type { HistoryEntry } from '../types/history';
@@ -99,7 +101,7 @@ export default function HistoryScreen() {
                 Alert.alert('Revert failed', 'Could not revert entry. Please try again.');
               }
             },
-          },
+    },
         ],
       );
     },
@@ -122,7 +124,7 @@ export default function HistoryScreen() {
             } catch {
               Alert.alert('Delete failed', 'Could not delete entry. Please try again.');
             }
-          },
+    },
         },
       ],
     );
@@ -178,6 +180,7 @@ export default function HistoryScreen() {
       }
       ListEmptyComponent={
         <View style={styles.emptyCard}>
+          <Ionicons name="book-outline" size={36} color={colors.textSecondary} />
           <Text style={styles.emptyText}>
             No reading activity yet. Mark progress on Home and it will show up here.
           </Text>
@@ -298,15 +301,15 @@ function createStyles(colors: ThemeColors) {
     },
     statsCard: {
       backgroundColor: colors.surface,
-      borderRadius: 12,
+      borderRadius: 20,
       borderWidth: 1,
       borderColor: colors.border,
       padding: 16,
       gap: 10,
     },
     statsTitle: {
+      fontFamily: fonts.uiBold,
       fontSize: 16,
-      fontWeight: '700',
       color: colors.textPrimary,
       marginBottom: 2,
     },
@@ -316,17 +319,18 @@ function createStyles(colors: ThemeColors) {
       justifyContent: 'space-between',
     },
     statLabel: {
+      fontFamily: fonts.ui,
       fontSize: 14,
       color: colors.textSecondary,
     },
     statValue: {
+      fontFamily: fonts.uiBold,
       fontSize: 16,
-      fontWeight: '700',
       color: colors.accent,
     },
     sectionHeader: {
+      fontFamily: fonts.uiBold,
       fontSize: 13,
-      fontWeight: '700',
       color: colors.textSecondary,
       textTransform: 'uppercase',
       letterSpacing: 0.5,
@@ -334,7 +338,7 @@ function createStyles(colors: ThemeColors) {
     },
     entryCard: {
       backgroundColor: colors.surface,
-      borderRadius: 8,
+      borderRadius: 14,
       borderWidth: 1,
       borderColor: colors.border,
       paddingVertical: 12,
@@ -348,20 +352,20 @@ function createStyles(colors: ThemeColors) {
       justifyContent: 'space-between',
     },
     entryTrack: {
+      fontFamily: fonts.uiBold,
       fontSize: 13,
-      fontWeight: '700',
       color: colors.accent,
       textTransform: 'uppercase',
       letterSpacing: 0.4,
     },
     entryTime: {
+      fontFamily: fonts.uiSemiBold,
       fontSize: 12,
-      fontWeight: '600',
       color: colors.textSecondary,
     },
     entryChange: {
+      fontFamily: fonts.uiSemiBold,
       fontSize: 15,
-      fontWeight: '600',
       color: colors.textPrimary,
     },
     actionRow: {
@@ -378,8 +382,8 @@ function createStyles(colors: ThemeColors) {
       borderColor: colors.destructive,
     },
     revertButtonText: {
+      fontFamily: fonts.uiBold,
       fontSize: 12,
-      fontWeight: '700',
       color: colors.destructive,
     },
     deleteButton: {
@@ -388,19 +392,20 @@ function createStyles(colors: ThemeColors) {
       borderRadius: 6,
     },
     deleteButtonText: {
+      fontFamily: fonts.uiSemiBold,
       fontSize: 12,
-      fontWeight: '600',
       color: colors.textSecondary,
     },
     emptyCard: {
       backgroundColor: colors.surface,
-      borderRadius: 12,
+      borderRadius: 20,
       borderWidth: 1,
       borderColor: colors.border,
       padding: 16,
       marginTop: 8,
     },
     emptyText: {
+      fontFamily: fonts.ui,
       fontSize: 14,
       color: colors.textSecondary,
       textAlign: 'center',

@@ -55,10 +55,30 @@ internet connection required.
   (`@react-native-community/datetimepicker`) and an ON/OFF toggle switch in Settings.
 - **Backup & Restore**: Export and restore full JSON backups via system share
   sheet, document picker, or clipboard copy/paste; optional history cleanup.
+- **Production UI**: Emerald/gold design system on warm ivory (green-charcoal
+  dark mode), Amiri Arabic and Hind Siliguri Bangla typography, vector icons,
+  streak hero, and consistent cards across all screens.
 - **Theming**: Complete Light, Dark, and System theme support across all screens.
 - **Automated Tests**: Unit test suite powered by Vitest verifying domain logic,
   boundary rollovers, streak math, and backup validation.
-- **Offline & Private**: 100% offline, zero tracking, progress never leaves the device.
+- **Read Current Ayat**: From the Bangla card, read the current ayat in Arabic
+  with Bangla translation (আবু বকর যাকারিয়া by default; রোওয়াদ and
+  আল-মুখতাসার also available), footnotes behind a টীকা toggle, previous/next
+  browsing, and "Mark ayat done" advancing the track. Translation content is
+  provided by QuranEnc.com (IslamHouse) with attribution shown on the reading
+  screen; each surah is downloaded once and cached on the device for offline
+  reading. Content files are never committed to this repository.
+- **Read Current Ruku**: From the Arabic card, read the current ruku's ayat
+  in Arabic (optional Bangla translation toggle), with previous/next ruku
+  browsing and "Mark ruku done" advancing the Arabic track. Ruku boundaries
+  (556 rukus) come from the Tanzil Quran metadata (quran-data.xml v1.0,
+  CC-BY, tanzil.net), verified against this app's surah metadata.
+- **Hadith of the Day**: A daily Bangla hadith on the home screen from
+  HadeethEnc.com (IslamHouse), with attribution, grade, optional
+  explanation, and on-device caching for offline viewing.
+- **Offline & Private**: Tracking is 100% offline with zero tracking and
+  progress never leaves the device. The only network use is the optional
+  one-time-per-surah translation download described above.
 
 ## Screenshots
 

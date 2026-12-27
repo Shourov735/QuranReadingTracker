@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Card, PrimaryButton, ProgressBar } from './ui';
+import { fonts } from '../theme/fonts';
 import type { ThemeColors } from '../theme/colors';
 import { useTheme } from '../theme/theme-context';
 
@@ -21,6 +24,8 @@ interface ProgressCardProps {
   allowStepper?: boolean;
   onMarkDone: (step: number) => void;
   onReset: () => void;
+  onRead?: () => void;
+  readLabel?: string;
 }
 
 export default function ProgressCard({
@@ -41,6 +46,8 @@ export default function ProgressCard({
   allowStepper = false,
   onMarkDone,
   onReset,
+  onRead,
+  readLabel = 'Read current ayat',
 }: ProgressCardProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -55,88 +62,114 @@ export default function ProgressCard({
   };
 
   return (
-    <View style={styles.card}>
-      <Text style={styles.cardTitle}>{title}</Text>
+    <Card style={styles.card}>
+      <View style={styles.cardHeader}>
+        <View style={styles.trackBadge}>
+          <Ionicons
+            name={allowStepper ? 'language-outline' : 'book-outline'}
+            size={15}
+            color={colors.onPrimarySoft}
+          />
+          <Text style={styles.trackBadgeLabel}>{trackName}</Text>
+        </View>
+        <Text style={styles.cardTitle}>{title}</Text>
+      </View>
       {completed ? (
         <View style={styles.completedSection}>
+          <View style={styles.completedIcon}>
+            <Ionicons name="ribbon-outline" size={30} color={colors.goldText} />
+          </View>
           <Text style={styles.completedTitle}>
-            Alhamdulillah — you've completed the Quran in {trackName} 🎉
+            Alhamdulillah — you've completed the Quran in {trackName}
           </Text>
           <Text style={styles.completedCount}>
             Completed {completedCount} time{completedCount === 1 ? '' : 's'}
           </Text>
-          <Pressable style={styles.resetButton} onPress={onReset}>
+          <Pressable
+            style={({ pressed }) => [styles.resetButton, pressed && styles.pressed]}
+            onPress={onReset}
+            accessibilityRole="button"
+            accessibilityLabel={`Start new ${trackName} cycle`}
+          >
+            <Ionicons name="refresh-outline" size={18} color={colors.destructiveText} />
             <Text style={styles.resetButtonLabel}>Start New Cycle</Text>
           </Pressable>
         </View>
       ) : (
         <View style={styles.progressSection}>
-          <Text style={styles.surahArabic}>{surahArabicName}</Text>
-          <Text style={styles.surahTransliteration}>{surahTransliteration}</Text>
-          <Text style={styles.positionLine}>
-            Surah {surahNumber} · {positionLabel} {position} of {positionTotal}
-          </Text>
+          <View style={styles.surahRow}>
+            <View style={styles.surahTextWrap}>
+              <Text style={styles.surahTransliteration}>{surahTransliteration}</Text>
+              <Text style={styles.positionLine}>
+                Surah {surahNumber} · {positionLabel} {position} of {positionTotal}
+              </Text>
+            </View>
+            <Text style={styles.surahArabic}>{surahArabicName}</Text>
+          </View>
 
           <View style={styles.meterContainer}>
             <View style={styles.meterHeader}>
-              <Text style={styles.meterLabel}>Surah Progress</Text>
+              <Text style={styles.meterLabel}>Surah progress</Text>
               <Text style={styles.meterValue}>{surahPercent}%</Text>
             </View>
-            <View style={styles.meterTrack}>
-              <View
-                style={[styles.meterFill, { width: `${Math.min(100, Math.max(0, surahPercent))}%` }]}
-              />
-            </View>
+            <ProgressBar percent={surahPercent} gold />
           </View>
 
           <View style={styles.meterContainer}>
             <View style={styles.meterHeader}>
-              <Text style={styles.meterLabel}>Total Quran Progress</Text>
+              <Text style={styles.meterLabel}>Total Quran progress</Text>
               <Text style={styles.meterValue}>{totalQuranPercent}%</Text>
             </View>
-            <View style={styles.meterTrack}>
-              <View
-                style={[
-                  styles.meterFillAccent,
-                  { width: `${Math.min(100, Math.max(0, totalQuranPercent))}%` },
-                ]}
-              />
-            </View>
+            <ProgressBar percent={totalQuranPercent} />
           </View>
 
-          <Text style={styles.lastUpdated}>
-            Last updated: {formatLastUpdated(lastUpdatedAt)}
-          </Text>
+          <View style={styles.lastUpdatedRow}>
+            <Ionicons name="time-outline" size={15} color={colors.textSecondary} />
+            <Text style={styles.lastUpdated}>
+              Last updated: {formatLastUpdated(lastUpdatedAt)}
+            </Text>
+          </View>
 
           {allowStepper && (
             <View style={styles.stepperContainer}>
-              <Text style={styles.stepperLabel}>Increment Amount:</Text>
+              <Text style={styles.stepperLabel}>Increment amount</Text>
               <View style={styles.stepperRow}>
                 <Pressable
-                  style={styles.stepButton}
+                  style={({ pressed }) => [styles.stepButton, pressed && styles.pressed]}
                   onPress={handleDecrementStep}
                   disabled={disabled || step <= 1}
+                  accessibilityRole="button"
+                  accessibilityLabel="Decrease increment"
                 >
-                  <Text style={styles.stepButtonText}>-</Text>
+                  <Ionicons name="remove" size={20} color={colors.textPrimary} />
                 </Pressable>
                 <View style={styles.stepDisplay}>
                   <Text style={styles.stepDisplayText}>+{step}</Text>
                 </View>
                 <Pressable
-                  style={styles.stepButton}
+                  style={({ pressed }) => [styles.stepButton, pressed && styles.pressed]}
                   onPress={handleIncrementStep}
                   disabled={disabled || step >= 50}
+                  accessibilityRole="button"
+                  accessibilityLabel="Increase increment"
                 >
-                  <Text style={styles.stepButtonText}>+</Text>
+                  <Ionicons name="add" size={20} color={colors.textPrimary} />
                 </Pressable>
 
                 <View style={styles.presetGroup}>
                   {[1, 5, 10].map((preset) => (
                     <Pressable
                       key={preset}
-                      style={[styles.presetChip, step === preset && styles.presetChipActive]}
+                      style={({ pressed }) => [
+                        styles.presetChip,
+                        step === preset && styles.presetChipActive,
+                        pressed && styles.pressed,
+                      ]}
                       onPress={() => setStep(preset)}
                       disabled={disabled}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Set increment to ${preset}`}
+                      accessibilityState={{ selected: step === preset }}
                     >
                       <Text
                         style={[
@@ -153,20 +186,32 @@ export default function ProgressCard({
             </View>
           )}
 
-          <Pressable
-            style={[styles.markDoneButton, disabled && styles.markDoneButtonDisabled]}
+          {onRead !== undefined && (
+            <Pressable
+              style={({ pressed }) => [styles.readButton, pressed && styles.pressed]}
+              onPress={onRead}
+              accessibilityRole="button"
+              accessibilityLabel={readLabel}
+            >
+              <Ionicons name="book-outline" size={19} color={colors.primary} />
+              <Text style={styles.readButtonLabel}>{readLabel}</Text>
+              <Ionicons name="chevron-forward" size={17} color={colors.primary} />
+            </Pressable>
+          )}
+
+          <PrimaryButton
+            label={
+              allowStepper && step > 1
+                ? `Mark +${step} ${positionLabel}s done`
+                : `Mark ${positionLabel} done`
+            }
+            icon="checkmark-circle-outline"
             onPress={() => onMarkDone(allowStepper ? step : 1)}
             disabled={disabled}
-          >
-            <Text style={styles.markDoneLabel}>
-              {allowStepper && step > 1
-                ? `Mark +${step} ${positionLabel}s done`
-                : `Mark ${positionLabel} done`}
-            </Text>
-          </Pressable>
+          />
         </View>
       )}
-    </View>
+    </Card>
   );
 }
 
@@ -202,40 +247,67 @@ function isSameLocalDay(a: Date, b: Date): boolean {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     card: {
-      backgroundColor: colors.surface,
-      borderRadius: 12,
-      borderWidth: 1,
-      borderColor: colors.border,
-      padding: 16,
-      gap: 8,
+      borderTopWidth: 3,
+      borderTopColor: colors.gold,
+    },
+    cardHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+    },
+    trackBadge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      backgroundColor: colors.primarySoft,
+      borderRadius: 999,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+    trackBadgeLabel: {
+      fontFamily: fonts.uiBold,
+      fontSize: 12,
+      color: colors.onPrimarySoft,
+      textTransform: 'uppercase',
+      letterSpacing: 0.6,
     },
     cardTitle: {
-      fontSize: 16,
-      fontWeight: '700',
+      fontFamily: fonts.uiBold,
+      fontSize: 17,
       color: colors.textPrimary,
-      marginBottom: 4,
     },
     progressSection: {
-      gap: 6,
+      gap: 12,
+    },
+    surahRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 12,
+    },
+    surahTextWrap: {
+      flex: 1,
+      gap: 2,
     },
     surahArabic: {
-      fontSize: 20,
-      fontWeight: '600',
-      color: colors.textPrimary,
+      fontFamily: fonts.arabicBold,
+      fontSize: 30,
+      lineHeight: 42,
+      color: colors.primary,
       textAlign: 'right',
     },
     surahTransliteration: {
-      fontSize: 16,
-      fontWeight: '600',
+      fontFamily: fonts.uiBold,
+      fontSize: 19,
       color: colors.textPrimary,
     },
     positionLine: {
+      fontFamily: fonts.ui,
       fontSize: 14,
       color: colors.textSecondary,
     },
     meterContainer: {
-      marginTop: 4,
-      gap: 4,
+      gap: 6,
     },
     meterHeader: {
       flexDirection: 'row',
@@ -243,48 +315,36 @@ function createStyles(colors: ThemeColors) {
       alignItems: 'center',
     },
     meterLabel: {
-      fontSize: 12,
-      fontWeight: '600',
+      fontFamily: fonts.uiSemiBold,
+      fontSize: 13,
       color: colors.textSecondary,
     },
     meterValue: {
-      fontSize: 12,
-      fontWeight: '700',
-      color: colors.accent,
-    },
-    meterTrack: {
-      height: 6,
-      backgroundColor: colors.border,
-      borderRadius: 3,
-      overflow: 'hidden',
-    },
-    meterFill: {
-      height: '100%',
-      backgroundColor: colors.textSecondary,
-      borderRadius: 3,
-    },
-    meterFillAccent: {
-      height: '100%',
-      backgroundColor: colors.accent,
-      borderRadius: 3,
-    },
-    lastUpdated: {
+      fontFamily: fonts.uiBold,
       fontSize: 13,
-      color: colors.textSecondary,
-      marginTop: 2,
+      color: colors.primary,
     },
-    stepperContainer: {
-      marginTop: 8,
-      padding: 10,
-      backgroundColor: colors.background,
-      borderRadius: 8,
-      borderWidth: 1,
-      borderColor: colors.border,
+    lastUpdatedRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
       gap: 6,
     },
+    lastUpdated: {
+      fontFamily: fonts.ui,
+      fontSize: 13,
+      color: colors.textSecondary,
+    },
+    stepperContainer: {
+      padding: 12,
+      backgroundColor: colors.background,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: colors.border,
+      gap: 8,
+    },
     stepperLabel: {
-      fontSize: 12,
-      fontWeight: '600',
+      fontFamily: fonts.uiSemiBold,
+      fontSize: 13,
       color: colors.textSecondary,
     },
     stepperRow: {
@@ -293,29 +353,24 @@ function createStyles(colors: ThemeColors) {
       gap: 8,
     },
     stepButton: {
-      width: 36,
-      height: 36,
-      borderRadius: 18,
-      backgroundColor: colors.surface,
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      backgroundColor: colors.surfaceElevated,
       borderWidth: 1,
       borderColor: colors.border,
       alignItems: 'center',
       justifyContent: 'center',
     },
-    stepButtonText: {
-      fontSize: 18,
-      fontWeight: '700',
-      color: colors.textPrimary,
-    },
     stepDisplay: {
-      minWidth: 44,
+      minWidth: 46,
       alignItems: 'center',
       justifyContent: 'center',
     },
     stepDisplayText: {
-      fontSize: 16,
-      fontWeight: '700',
-      color: colors.accent,
+      fontFamily: fonts.uiBold,
+      fontSize: 17,
+      color: colors.primary,
     },
     presetGroup: {
       flexDirection: 'row',
@@ -324,64 +379,91 @@ function createStyles(colors: ThemeColors) {
       marginLeft: 'auto',
     },
     presetChip: {
-      paddingHorizontal: 8,
-      paddingVertical: 6,
-      borderRadius: 6,
-      backgroundColor: colors.surface,
+      minWidth: 44,
+      minHeight: 44,
+      paddingHorizontal: 10,
+      borderRadius: 999,
+      backgroundColor: colors.surfaceElevated,
       borderWidth: 1,
       borderColor: colors.border,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
     presetChipActive: {
       backgroundColor: colors.accent,
       borderColor: colors.accent,
     },
     presetChipText: {
-      fontSize: 12,
-      fontWeight: '700',
+      fontFamily: fonts.uiBold,
+      fontSize: 13,
       color: colors.textSecondary,
     },
     presetChipTextActive: {
       color: colors.accentText,
     },
-    markDoneButton: {
-      marginTop: 8,
-      backgroundColor: colors.accent,
-      borderRadius: 8,
-      paddingVertical: 12,
+    readButton: {
+      minHeight: 52,
+      flexDirection: 'row',
+      gap: 8,
       alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 1.5,
+      borderColor: colors.primary,
+      borderRadius: 16,
+      paddingVertical: 12,
+      paddingHorizontal: 14,
+      backgroundColor: colors.primarySoft,
     },
-    markDoneButtonDisabled: {
-      opacity: 0.5,
-    },
-    markDoneLabel: {
-      color: colors.accentText,
+    readButtonLabel: {
+      fontFamily: fonts.uiBold,
       fontSize: 15,
-      fontWeight: '600',
+      color: colors.onPrimarySoft,
     },
     completedSection: {
-      gap: 8,
+      gap: 10,
+      alignItems: 'center',
+      paddingVertical: 8,
+    },
+    completedIcon: {
+      width: 64,
+      height: 64,
+      borderRadius: 32,
+      backgroundColor: colors.goldSoft,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
     completedTitle: {
-      fontSize: 16,
-      fontWeight: '600',
+      fontFamily: fonts.uiBold,
+      fontSize: 17,
+      lineHeight: 25,
       color: colors.textPrimary,
+      textAlign: 'center',
     },
     completedCount: {
+      fontFamily: fonts.ui,
       fontSize: 14,
       color: colors.textSecondary,
     },
     resetButton: {
-      marginTop: 4,
+      minHeight: 50,
+      alignSelf: 'stretch',
+      flexDirection: 'row',
+      gap: 8,
       borderWidth: 1,
       borderColor: colors.destructive,
-      borderRadius: 8,
+      borderRadius: 16,
       paddingVertical: 12,
       alignItems: 'center',
+      justifyContent: 'center',
     },
     resetButtonLabel: {
-      color: colors.destructiveText,
+      fontFamily: fonts.uiBold,
       fontSize: 15,
-      fontWeight: '600',
+      color: colors.destructiveText,
+    },
+    pressed: {
+      opacity: 0.82,
+      transform: [{ scale: 0.985 }],
     },
   });
 }

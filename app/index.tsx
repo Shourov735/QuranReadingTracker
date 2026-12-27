@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Link, useFocusEffect } from 'expo-router';
+import { Link, useFocusEffect, useRouter } from 'expo-router';
 import {
   ActivityIndicator,
   Alert,
@@ -9,7 +9,11 @@ import {
   Text,
   View,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import ProgressCard from '../components/ProgressCard';
+import { SectionHeader } from '../components/ui';
+import { fonts } from '../theme/fonts';
+import DailyHadithCard from '../components/DailyHadithCard';
 import { getSurahByNumber } from '../data/quran-metadata';
 import type { ThemeColors } from '../theme/colors';
 import { useTheme } from '../theme/theme-context';
@@ -37,13 +41,14 @@ import type { ArabicProgress, BanglaProgress, ReadingDays } from '../types/progr
 import { createHistoryEntry } from '../types/history';
 
 const navigationLinks = [
-  { href: '/update-arabic', label: 'Update Arabic Reading' },
-  { href: '/update-bangla', label: 'Update Bangla Reading' },
-  { href: '/history', label: 'View History' },
-  { href: '/settings', label: 'Settings' },
+  { href: '/update-arabic', label: 'Update Arabic', icon: 'create-outline' },
+  { href: '/update-bangla', label: 'Update Bangla', icon: 'create-outline' },
+  { href: '/history', label: 'History', icon: 'time-outline' },
+  { href: '/settings', label: 'Settings', icon: 'settings-outline' },
 ] as const;
 
 export default function HomeScreen() {
+  const router = useRouter();
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [arabicProgress, setArabicProgress] = useState<ArabicProgress | null>(null);
@@ -228,6 +233,14 @@ export default function HomeScreen() {
   const arabicSurah = getSurahByNumber(arabicProgress.surah);
   const banglaSurah = getSurahByNumber(banglaProgress.surah);
   const streak = calculateStreak(Object.values(readingDays));
+  const todayKey = formatDateKey(new Date());
+  const today = readingDays[todayKey];
+  const todayLabel = new Date().toLocaleDateString(undefined, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 
   const arabicStats = calculateTrackProgress(
     'arabic',
@@ -244,13 +257,47 @@ export default function HomeScreen() {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <View style={styles.streakBanner}>
-        <Text style={styles.streakNumber}>{streak}</Text>
-        <View>
-          <Text style={styles.streakLabel}>Day Streak</Text>
-          <Text style={styles.streakHint}>Both tracks updated on the same day</Text>
+      <View style={styles.header}>
+        <Text style={styles.greeting}>আসসালামু আলাইকুম</Text>
+        <Text style={styles.headerDate}>{todayLabel}</Text>
+        <Text style={styles.headerSubtitle}>আজকের কুরআন পাঠ চালিয়ে যান</Text>
+      </View>
+
+      <View style={styles.streakHero}>
+        <View style={styles.streakIconWrap}>
+          <Ionicons name="flame" size={30} color={colors.gold} />
+        </View>
+        <View style={styles.streakTextWrap}>
+          <Text style={styles.streakNumber}>
+            {streak} <Text style={styles.streakUnit}>day streak</Text>
+          </Text>
+          <Text style={styles.streakHint}>
+            {today?.arabicUpdated && today?.banglaUpdated
+              ? 'আজ দুটি ট্র্যাকই সম্পন্ন — আলহামদুলিল্লাহ'
+              : 'Read both tracks today to keep the streak'}
+          </Text>
+          <View style={styles.todayRow}>
+            <View style={styles.todayPill}>
+              <Ionicons
+                name={today?.arabicUpdated ? 'checkmark-circle' : 'ellipse-outline'}
+                size={16}
+                color={today?.arabicUpdated ? colors.gold : colors.heroTextSecondary}
+              />
+              <Text style={styles.todayPillLabel}>Arabic</Text>
+            </View>
+            <View style={styles.todayPill}>
+              <Ionicons
+                name={today?.banglaUpdated ? 'checkmark-circle' : 'ellipse-outline'}
+                size={16}
+                color={today?.banglaUpdated ? colors.gold : colors.heroTextSecondary}
+              />
+              <Text style={styles.todayPillLabel}>Bangla</Text>
+            </View>
+          </View>
         </View>
       </View>
+
+      <SectionHeader icon="book-outline" title="Today's Reading" />
 
       <ProgressCard
         title="Arabic Reading"
@@ -269,6 +316,8 @@ export default function HomeScreen() {
         disabled={isUpdatingArabic}
         onMarkDone={() => void handleMarkArabicDone()}
         onReset={() => confirmReset('arabic')}
+        onRead={() => router.push('/read-ruku')}
+        readLabel="Read current ruku"
       />
 
       <ProgressCard
@@ -289,17 +338,34 @@ export default function HomeScreen() {
         allowStepper={true}
         onMarkDone={(step) => void handleMarkBanglaDone(step)}
         onReset={() => confirmReset('bangla')}
+        onRead={() => router.push('/read')}
+        readLabel="Read current ayat"
       />
 
+      <DailyHadithCard />
+
       <View style={styles.navigationSection}>
-        <Text style={styles.navigationTitle}>More</Text>
-        {navigationLinks.map((link) => (
-          <Link key={link.href} href={link.href} asChild>
-            <Pressable style={styles.navigationLink}>
-              <Text style={styles.navigationLinkLabel}>{link.label}</Text>
-            </Pressable>
-          </Link>
-        ))}
+        <SectionHeader icon="apps-outline" title="More" />
+        <View style={styles.navigationGrid}>
+          {navigationLinks.map((link) => (
+            <Link key={link.href} href={link.href} asChild>
+              <Pressable
+                style={({ pressed }) => [
+                  styles.navigationTile,
+                  pressed && styles.pressed,
+                ]}
+                accessibilityRole="button"
+                accessibilityLabel={link.label}
+              >
+                <View style={styles.navigationIcon}>
+                  <Ionicons name={link.icon} size={22} color={colors.primary} />
+                </View>
+                <Text style={styles.navigationLinkLabel}>{link.label}</Text>
+                <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
+              </Pressable>
+            </Link>
+          ))}
+        </View>
       </View>
     </ScrollView>
   );
@@ -312,62 +378,132 @@ function createStyles(colors: ThemeColors) {
       backgroundColor: colors.background,
     },
     content: {
-      padding: 16,
+      padding: 18,
+      paddingBottom: 32,
       gap: 16,
     },
     loadingContainer: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
+      backgroundColor: colors.background,
     },
-    streakBanner: {
+    header: {
+      gap: 2,
+      paddingTop: 4,
+    },
+    greeting: {
+      fontFamily: fonts.uiBold,
+      fontSize: 27,
+      color: colors.textPrimary,
+    },
+    headerDate: {
+      fontFamily: fonts.uiSemiBold,
+      fontSize: 14,
+      color: colors.goldText,
+    },
+    headerSubtitle: {
+      fontFamily: fonts.ui,
+      fontSize: 15,
+      color: colors.textSecondary,
+    },
+    streakHero: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 16,
-      backgroundColor: colors.surface,
-      borderRadius: 12,
+      backgroundColor: colors.heroBackground,
+      borderRadius: 24,
+      padding: 20,
+      shadowColor: colors.primaryDark,
+      shadowOffset: { width: 0, height: 6 },
+      shadowOpacity: 0.28,
+      shadowRadius: 12,
+      elevation: 4,
+    },
+    streakIconWrap: {
+      width: 60,
+      height: 60,
+      borderRadius: 20,
+      backgroundColor: 'rgba(255,255,255,0.14)',
       borderWidth: 1,
-      borderColor: colors.border,
-      padding: 16,
+      borderColor: 'rgba(201,162,39,0.55)',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    streakTextWrap: {
+      flex: 1,
+      gap: 4,
     },
     streakNumber: {
-      fontSize: 40,
-      fontWeight: '800',
-      color: colors.accent,
+      fontFamily: fonts.uiBold,
+      fontSize: 34,
+      color: colors.heroText,
     },
-    streakLabel: {
+    streakUnit: {
+      fontFamily: fonts.uiSemiBold,
       fontSize: 16,
-      fontWeight: '700',
-      color: colors.textPrimary,
+      color: colors.heroTextSecondary,
     },
     streakHint: {
+      fontFamily: fonts.ui,
+      fontSize: 14,
+      lineHeight: 20,
+      color: colors.heroTextSecondary,
+    },
+    todayRow: {
+      flexDirection: 'row',
+      gap: 8,
+      marginTop: 4,
+    },
+    todayPill: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      backgroundColor: 'rgba(255,255,255,0.13)',
+      borderRadius: 999,
+      paddingHorizontal: 10,
+      paddingVertical: 5,
+    },
+    todayPillLabel: {
+      fontFamily: fonts.uiSemiBold,
       fontSize: 13,
-      color: colors.textSecondary,
-      marginTop: 2,
+      color: colors.heroText,
     },
     navigationSection: {
-      gap: 8,
+      gap: 12,
     },
-    navigationTitle: {
-      fontSize: 13,
-      fontWeight: '700',
-      color: colors.textSecondary,
-      textTransform: 'uppercase',
-      letterSpacing: 0.5,
+    navigationGrid: {
+      gap: 10,
     },
-    navigationLink: {
+    navigationTile: {
+      minHeight: 60,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
       backgroundColor: colors.surface,
-      borderRadius: 8,
+      borderRadius: 18,
       borderWidth: 1,
       borderColor: colors.border,
-      paddingVertical: 14,
-      paddingHorizontal: 16,
+      paddingVertical: 12,
+      paddingHorizontal: 14,
+    },
+    navigationIcon: {
+      width: 40,
+      height: 40,
+      borderRadius: 13,
+      backgroundColor: colors.primarySoft,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
     navigationLinkLabel: {
-      fontSize: 15,
-      fontWeight: '600',
-      color: colors.accent,
-      textAlign: 'center',
+      flex: 1,
+      fontFamily: fonts.uiSemiBold,
+      fontSize: 16,
+      color: colors.textPrimary,
+    },
+    pressed: {
+      opacity: 0.82,
+      transform: [{ scale: 0.99 }],
     },
   });
 }
